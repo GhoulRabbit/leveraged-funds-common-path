@@ -1,0 +1,702 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.82}
+\renewcommand{\floatpagefraction}{.84}
+\renewcommand{\textfraction}{.08}
+\setlength{\abovecaptionskip}{8bp}
+\setlength{\belowcaptionskip}{5bp}
+\setlength{\floatsep}{15bp}
+\setlength{\intextsep}{15bp}
+\setlength{\textfloatsep}{17bp}
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\rep}{\href{https://github.com/GhoulRabbit/leveraged-funds-common-path/tree/v1.0}{replication archive}}
+\hypersetup{pdftitle={Testing for a common return path across leveraged funds},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Testing for a common return path\\across leveraged funds\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+17 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+Five funds reset against one index. Can their monthly returns arise from any common sequence of daily returns and funding rates? In 146 of 405 index-months, each choice of four reported returns admits an exact explanation, yet the five together admit none. We compute the least simultaneous multiplicative error over all paths. A signed alternation test certifies global optimality even when daily returns coincide or face rank restrictions. It also gives sharp bounds on a missing return and a small witness to infeasibility. With five funds, a positive minimum requires at most three distinct daily shocks. Allowing arbitrarily many resets reduces the median error from 0.621 to 0.605 basis points. To separate persistent charges from monthly deviations, we bound higher divided differences of log wealth by averages of lower ones. Even with any reset count, a free monthly adjustment affine in leverage, a fixed annual charge spread of 100 basis points and a further basis point of error per fund per month, at least 95 index-months must be set aside. The test measures departures from a joint accounting model. It requires neither the index history nor an estimate of its volatility.
+
+\section{The fifth return}\label{sec:first}
+In October 2022, the ProShares funds targeting $-3,-2,-1,2$ and $3$ times the daily return of the S\&P 500 reported monthly total returns of
+\[
+ -23.284508,\quad -15.550776,\quad -7.759544,\quad 15.601857,\quad 22.913526
+\]
+percent, respectively. Take the first four. One can choose 21 days of benchmark and funding returns that reproduce all four numbers. The same holds if one drops the first fund instead, or any of the other three. Add the missing observation in each experiment and every explanation disappears. Even a tolerance of one basis point on each gross return leaves the five observations incompatible.
+
+This is an inverse question. A manager who knows the daily path can compound the target returns and compare the product with realized wealth. We allow the path itself to change in favor of the model. We even let it change from one month to the next without imposing a time-series law. A positive discrepancy survives every choice of path. An exact fit says far less. For example, any permutation of the fitted days gives exactly the same monthly returns.
+
+Let $F_i>0$ be the gross funding return on day $i$ and $B_i>0$ the benchmark gross total return. A portfolio that starts each day with exposure $\lambda$ earns the gross factor
+\[
+ (1-\lambda)F_i+\lambda B_i
+ = F_i(1+\lambda x_i),\qquad x_i=B_i/F_i-1 .
+\]
+With common multiplicative adjustments absorbed into a scale $c>0$, terminal wealth is
+\begin{equation}\label{product}
+ P(\lambda)=c\prod_{i=1}^{n}(1+\lambda x_i).
+\end{equation}
+We require strict positivity of each daily factor on the leverage range under study. Throughout the application this range is $[-3,3]$, so $|x_i|<1/3$. Conversely, any such shocks and scale are implementable in the model by taking $F_i=c^{1/n}$ and $B_i=F_i(1+x_i)$. The free scale gives the model considerable latitude. It allows, for example, the same proportional charge on every fund. Borrowing spreads specific to a product, derivative pricing, exposure errors and the timing of distributions may each move reported returns away from \eqref{product}.
+
+For positive terminal wealths $g_j$ at distinct ordered leverages $\lambda_j$, put
+\begin{equation}\label{metric}
+ E_n=\inf_{P}\max_j|\log g_j-\log P(\lambda_j)|,\qquad
+ R_n=10^4(\exp E_n-1).
+\end{equation}
+A tolerance $v$ in basis points means that both the fitted-to-reported ratio and its reciprocal must be at most $1+v/10^4$. We use $E_\infty=\inf_{n\ge1} E_n$ and define $R_\infty$ by the same conversion. Adding a day with $x=0$ shows that these sequences decrease weakly.
+
+The distinction between a finite number of days and an arbitrary distribution of daily shocks matters here. Writing $\log P$ as an integral of $\log(1+\lambda x)$ against an empirical measure imposes integer masses. A fractional optimizer may split one trading day into two pieces. With the March 2020 S\&P 500 returns, 22 sessions give $R_{22}=1.67127$ to five decimals. The first exact explanation requires 34 resets. In 373 other index-months even the infimum over all finite counts is strictly positive.
+
+We give two ways to analyze the joint restriction. First, a proposed path supplies its own global comparison test. The key is to count which alternating perturbations are possible when shocks coincide. A zero-counting argument turns that local information into a comparison with every remote path. For five observations we also classify the limiting candidates as the reset count grows. Second, a cross-month test lets each fund have a separate persistent charge. It uses a sharp inequality between divided differences of different orders. A low-curvature month can then constrain the explanation of a high-curvature month on the same index.
+
+\subsection*{Related work}
+Avellaneda and Zhang \cite{az} connect leveraged returns to the underlying return, realized variance, financing and expenses. Brown \cite{brown} derives bounds using information on daily returns. Guasoni and Mayerhofer \cite{gm} study replication and trading costs. Murray and Sammon \cite{ms} decompose longer-horizon performance, and Das \cite{das} studies identification when return ratios combine exposure with implementation effects. Here the inputs are several terminal wealths at different exposures. The output is a sharp distance to their common finite-path model, with no observation of the underlying path. We leave the economic source of any discrepancy open.
+
+The mathematics connects two strands of work. In approximation theory, alternation characterizes many best fits when the family's interpolation power agrees with its zero count \cite{rice}. In real-rooted polynomial geometry, restrictions on coefficients can force extremizers to have few distinct roots \cite{rs}, and fixing power sums leads to fibers of the Vandermonde map \cite{vand}. In \eqref{product} the constraints act at arbitrary evaluation sites. They may be bands, and a repeated shock can split in one direction only. We keep separate counts for the two orientations. They account both for the sharp finite-path test and for its limiting version.
+
+\section{Which changes in wealth can a path make?}\label{sec:word}
+Fix $n\ge1$. Sort the shocks $x_1\le\cdots\le x_n$. We may impose bounds
+\begin{equation}\label{box}
+ \ell_i\le x_i\le u_i,\qquad \ell_1\le\cdots\le\ell_n,\qquad u_1\le\cdots\le u_n .
+\end{equation}
+For now take finite bounds with $\ell_i\le u_i$. On an open interval $I$ containing all evaluation sites require $1+\lambda t>0$ for $\lambda\in I$ and $\ell_1\le t\le u_n$. A common support interval or information about selected order statistics can be used this way. Write $\PP$ for the family with these bounds and arbitrary $c>0$. A path below means the scale and sorted list. The function identifies that pair, since its nonzero shocks are read off from the roots and zero shocks fill the remaining places.
+
+A pair of equal shocks illustrates the difficulty. Moving them apart by $h$ replaces their product by
+\[
+ (1+\lambda x)^2-h^2\lambda^2 .
+\]
+This direction is invisible to a first derivative in $h$. Its sign is fixed. A method that treats the two shocks as independent interpolation parameters misses the sign, while merging them loses the direction entirely.
+
+\paragraph{Available signs.}
+At rank $i$ allow $-$ if $x_i>\ell_i$ and $+$ if $x_i<u_i$. A word selects strictly increasing ranks and an allowed sign at each, alternating from a specified first sign $\sigma\in\{+,-\}$. Within a block of equal shocks we allow a single selection or the ordered pair $-,+$. Denote the longest length by $L_\sigma(x)$, with zero allowed. Prefixes give all shorter positive lengths. The bounds apply after sorting. In fact sorting any list with entries in their respective intervals preserves \eqref{box}, since at least $i$ entries are at most $u_i$ and at least $n-i+1$ are at least $\ell_i$.
+
+\begin{lemma}[Local changes]\label{local}
+Suppose $k\le L_\sigma(x)$. Let $H$ be a real polynomial of degree $k$ with leading sign $\sigma$ and all its roots in $I$. Arbitrarily close to the given path there is a path for which the sign of the change in wealth agrees with $\sgn H$ throughout $I$, including at the zeros. The same construction works for any sufficiently small coefficient perturbation of $H$ of degree at most $k$.
+\end{lemma}
+
+\begin{proof}
+For $k=0$ change the scale. Otherwise write $z_1\le\cdots\le z_k$ for the selected shocks. Replace their product by
+\[
+ Q_\varepsilon(\lambda)=\prod_{j=1}^k(1+\lambda z_j)+\varepsilon H(\lambda),
+ \qquad \varepsilon>0 .
+\]
+The new shocks are the roots of
+\[
+ t^k Q_\varepsilon(-1/t)=\prod_{j=1}^k(t-z_j)+\varepsilon t^kH(-1/t).
+\]
+Here evaluation at zero uses the polynomial extension. If $H(\lambda)=h\prod_s(\lambda-a_s)$, the second polynomial multiplying $\varepsilon$ has sign $(-1)^k\sigma$ at each $z_j$, since $\prod_s(1+a_s z_j)>0$. These strict signs survive small coefficient changes.
+
+At a simple root $z_j$ the old derivative has sign $(-1)^{k-j}$. The displacement therefore has sign $(-1)^{j-1}\sigma$. At a double root $z_j=z_{j+1}$ the old quadratic coefficient has sign $(-1)^{k-j-1}$. The first selected direction there is negative, so the perturbation has sign opposite to this coefficient. Two real roots emerge, one on each side. These conclusions also follow by comparison on small disjoint intervals about the old roots. All $k$ roots are accounted for. Assign the moved shocks to the selected ranks, then sort. Each move respects its own interval for small $\varepsilon$. The constant factor $Q_\varepsilon(0)>0$ is absorbed in $c$. Multiplying the change by the unselected factors and $c$ preserves its sign.
+\end{proof}
+
+\begin{lemma}[Comparison with a second path]\label{secant}
+For two distinct paths in $\PP$, let $G=\log(P_y/P_x)$, with the scales included in $P_y,P_x$. The zeros of $G$ in $I$, counted with multiplicity, are finite in number, say $z$. For some sign $\sigma$ with $z\le L_\sigma(x)$,
+\[
+ \sgn G(\lambda)=\sgn\left(\sigma\prod_{j=1}^z(\lambda-a_j)\right)
+\]
+where the $a_j$ list these zeros. We identify the signs with $1$ and $-1$ in formulas.
+\end{lemma}
+
+\begin{proof}
+Set $D(t)=\#\{i:y_i>t\}-\#\{i:x_i>t\}$. For the two scales $b,c$,
+\[
+ G(\lambda)=\log(b/c)+\lambda\int\frac{D(t)}{1+\lambda t}\,dt .
+\]
+Integrals extend over $[\ell_1,u_n]$. Discard zero intervals of the step function $D$ and group successive equal signs into runs. If there are no runs, $G$ is a nonzero constant. Otherwise let $r$ be the number of runs and $\alpha$ the first sign.
+
+These runs give a word at $x$. At a point in a positive run select a rank with $x_i\le t<y_i$, and in a negative run one with $y_i\le t<x_i$. Such ranks exist by the two counts. Between a positive and the next negative selection the $x$ values strictly increase. Between a negative and the next positive selection the $y$ values strictly increase. Consequently the ranks strictly increase, and a tie at $x$ can occur only in the order $-,+$. Each direction is allowed because $y$ satisfies \eqref{box}.
+
+A function with no zero is covered by a scale change. Given a zero $\xi$, divide to get
+\begin{equation}\label{cauchy}
+ \frac{G(\lambda)}{\lambda-\xi}
+ =\int\frac{D(t)}{(1+\xi t)(1+\lambda t)}\,dt .
+\end{equation}
+Use the continuous value at $\xi$. For a list $a_1,\ldots,a_s$ with repetitions, the functions of $t$ obtained from $1/(1+\lambda t)$ by evaluation at each distinct site and differentiation up to one less than its multiplicity span
+\[
+ \left\{\frac{A(t)}{\prod_{j=1}^s(1+a_jt)}:\deg A\le s-1\right\}.
+\]
+Indeed, clearing denominators gives the stated degree bound. Independence follows from the successive pole orders at the nonzero sites and the powers of $t$ contributed by the zero site.
+
+Choose separators $s_i$ between successive runs, $1\le i<r$. The polynomial $W(t)=\prod_{i<r}(s_i-t)$ has the property that $DW$ has constant nonzero sign $\alpha$ wherever $D$ is nonzero, up to endpoints. If \eqref{cauchy} had $r$ zeros with multiplicity, its vanishing jets would annihilate the last display with $s=r$. Taking $A=W$ contradicts the strict integral sign. Hence $z\le r$.
+
+If $z<r$, the run word supplies either starting sign at length $z$ by dropping its first or last letter as needed. Suppose $z=r$ and let $a_1,\ldots,a_{r-1}$ be the zeros left after removing $\xi$. For $\lambda$ distinct from them, the partial fraction coefficient of $1/(1+\lambda t)$ in
+\[
+ \frac{W(t)}{(1+\lambda t)\prod_{j<r}(1+a_jt)}
+ \quad\text{is}\quad
+ C(\lambda)=\frac{\prod_{i<r}(1+\lambda s_i)}{\prod_{j<r}(\lambda-a_j)}.
+\]
+For $\lambda\ne0$ evaluate after clearing $1+\lambda t$ at $t=-1/\lambda$. The remainder belongs to the span just described, since its numerator after cancellation has degree at most $r-2$. For $r=1$ the remainder is zero. Integrating against $D(t)/(1+\xi t)$ gives $C(\lambda)G(\lambda)/(\lambda-\xi)$ of sign $\alpha$. Continuity covers a zero evaluation site, and the asserted formula follows with $\sigma=\alpha$.
+\end{proof}
+
+The two lemmas have a useful consequence. Whatever signs a second path achieves relative to a first one, the first path can achieve them by an arbitrarily small move. At finitely many distinct zeros we may also request strict signs or retain equality, independently. To do this, interpolate the requested changes at those zeros by a polynomial of degree less than $z$ and add a sufficiently small multiple to $H$. Strict signs at the other finitely many sites persist.
+
+\section{A test using two counts}\label{sec:test}
+At distinct sites in $I$, prescribe equality with the current path at $p$ sites (pins) and a strict increase or decrease at other sites. Order all sites from left to right. For each requested sign flip it if an odd number of pins lie to its right. Write $v$ for the resulting list of signs, omitting pins, and put
+\begin{equation}\label{d}
+ d_\sigma=p+\var(v,\sigma).
+\end{equation}
+Here $\var$ counts changes of sign between adjacent entries after appending $\sigma$. For example, $+,\text{pin},- ,+$ gives $v=(-,-,+)$ and $(d_+,d_-)=(2,3)$.
+
+\begin{theorem}[Sign test]\label{test}
+For a nonempty list of strict requests, the changes can be made if and only if
+\begin{equation}\label{testeq}
+ d_+\le L_+(x)\qquad\text{or}\qquad d_-\le L_-(x).
+\end{equation}
+The answer is unchanged if some strict requests are weakened to non-strict ones, provided at least one remains strict. Whenever possible, all strict requests can be met arbitrarily close to the given path.
+\end{theorem}
+
+\begin{proof}
+By Lemmas \ref{local} and \ref{secant} and the interpolation observation, it suffices to count polynomial degrees. Remove one monic linear factor for each pin. The reduced polynomial must have signs $v$, and its sign at positive infinity is $\sigma$. Each change requires a root. Conversely put one root in each interval of change and one beyond the last sign site if its sign differs from $\sigma$. All these roots can be chosen in $I$ away from the pins. Restore the pin factors and choose leading sign $\sigma$. This realizes degree $d_\sigma$.
+\end{proof}
+
+\subsection{Extending an incomplete set of returns}
+Impose observations $0<a_j\le P(\lambda_j)\le b_j<\infty$ at a nonempty set of distinct sites. A band with $a_j=b_j$ is a pin. At any feasible path, an active lower endpoint requests $+$ and an active upper endpoint requests $-$. Inactive constraints impose no local condition.
+
+\begin{theorem}[Missing wealth and feasibility]\label{range}
+With the bounds \eqref{box}, a nonempty feasible set is connected. At an unobserved site $\lambda_*$ all attainable wealths form a closed interval. Each endpoint has a unique path, and every local maximizer or minimizer is global. The maximizing path works throughout the same gap between observed sites, including exterior gaps. The same holds for the minimizing path. With only pins, the two roles interchange at each successive pin.
+
+An infeasible collection has an infeasible subcollection of at most $n+2$ observations. This bound is sharp over choices of bounds and sites.
+\end{theorem}
+
+\begin{proof}
+One observation bounds the scale above and away from zero, so feasibility gives compactness. Append a strict $+$ at $\lambda_*$ to the active requests. If a different feasible path ties or exceeds the current value, the lemmas and interpolation at zeros give a strict local improvement, preserving pins and moving inward at all active band endpoints. The finitely many inactive constraints still hold. This proves uniqueness and the local assertion. Reversing the target sign gives the minimum. The two tests depend on the target only through its order. Crossing one pin reverses its reduced sign in \eqref{d} when all observations are pins.
+
+If the compact feasible set were disconnected, it would be the disjoint union of two nonempty relatively closed and open sets. Each would supply a local maximizer at the same missing site. This contradicts uniqueness. The range follows by continuity.
+
+Take a minimal infeasible family and temporarily delete one observation. A single observation can always be matched by scaling. The deleted band must therefore lie strictly above or below the interval supplied by the others. At the corresponding endpoint keep the target request pointing toward that band. Improvement fails for both signs in \eqref{testeq}. Keep all pins and one representative per run of the reduced signs, retaining the target as the representative of its own run. This preserves both counts. If the number of pins $p$ plus the number of runs minus one is at most $n+1$, this uses at most $n+1$ observations besides the target. Otherwise, when $p\ge n+1$, keep $n+1$ pins alone besides the target. When $p\le n$, keep the pins and representatives of $n+2-p$ consecutive runs containing the target. Either choice gives $d_\sigma\ge n+1$ for both signs. In each case the retained observations still preclude improvement. Adding back the deleted band gives the claimed subsystem.
+
+For sharpness start with $n$ distinct interior shocks in a common support interval and evaluate at $n+2$ sites. Any $n+1$ evaluations are locally free. Indeed the Jacobian of the log evaluations in $\log c,x_1,\ldots,x_n$ evaluates the functions
+\[
+ 1,\quad \lambda/(1+\lambda x_i)\quad(1\le i\le n).
+\]
+They are independent by their distinct poles, with a zero shock contributing $\lambda$. Clearing denominators gives polynomials of degree at most $n$, so evaluation at $n+1$ sites is nonsingular. Change one quoted value by a sufficiently small nonzero amount. The inverse function theorem keeps every $n+1$ attainable. The unchanged $n+1$ determine the polynomial, so the enlarged family is infeasible.
+\end{proof}
+
+The connected-range conclusion also applies to two paths with strict positivity on a common compact leverage interval and no closed shock bounds specified. Enclose their finitely many shocks in a common compact interval of safe values and apply the theorem there. In particular, with all other coordinates fixed, every intermediate value of one observation can be filled in. This last property will let us control reporting precision.
+
+\subsection{Certifying the best fit}
+Write $e_j=\log g_j-\log P(\lambda_j)$ for the residual of a proposed path. Consider any subset of nonzero residuals and prescribe their signs as changes in wealth. If both tests fail, every path has maximum absolute log error at least
+\begin{equation}\label{dual}
+ \min_{j\ {\rm in\ the\ subset}} |e_j|.
+\end{equation}
+Indeed, strictly beating this number requires moving toward the observations at every selected site. The current path supplies the upper bound $\max_j |e_j|$. The subset need not contain the largest residual.
+
+\begin{corollary}[Minimax fit]\label{fit}
+At a positive maximum error a proposed path is optimal exactly when the requests at all sites of maximum absolute error fail both tests. In that case the optimizer is unique. The statement holds with fixed positive weights multiplying the absolute log errors.
+\end{corollary}
+
+\begin{proof}
+A successful test improves every active error by an arbitrarily small local move. All other errors stay below the old maximum. A failed test gives \eqref{dual}, with weights inserted if needed. A different path tying the optimum would satisfy the active signs weakly. If it tied the fitted values at every active site, interpolate strict signs at those zeros in the comparison polynomial. Otherwise use Theorem \ref{test} directly. Both give a contradiction.
+\end{proof}
+
+This reasoning needs only the signs allowed by local moves and the comparison lemma. It applies unchanged on an open shock interval, with both signs available at every rank subject to the tie rule. Existence of a best path on that open domain is addressed next.
+
+\section{Five leverages and the number of resets}\label{sec:five}
+Here and below take five ordered sites $\lambda_1<\cdots<\lambda_5$ with $\lambda_1<0<\lambda_5$. The shock domain is the entire open interval
+\[
+ J=(-1/\lambda_5,-1/\lambda_1).
+\]
+This includes the case of a quote at zero.
+
+\begin{lemma}[Compactness of sublevel sets]\label{compact}
+If the five log wealths are bounded in absolute value, then $\log c$, $\sum_i x_i$ and $\sum_i x_i^2$ are bounded independently of $n$. All shocks lie in a fixed compact subinterval of $J$. In particular the infimum at each fixed $n$ is attained.
+\end{lemma}
+
+\begin{proof}
+Take the gap between $\log P(\lambda_3)$ and its linear interpolation from the two extreme sites. It is a sum of gaps $A(x_i)$ for $\log(1+\lambda x_i)$. Each $A$ is positive off zero by strict concavity and tends to infinity at either endpoint of $J$. At zero,
+\[
+ \lim_{x\to0} A(x)/x^2=(\lambda_3-\lambda_1)(\lambda_5-\lambda_3)/2>0 .
+\]
+Bounded total gap gives the compact interval and the sum of squares bound. On that interval $\log(1+\lambda x)-\lambda x$ is bounded in absolute value by a constant times $x^2$ at all five sites. Evaluating at two of them now bounds the intercept $\log c$ and slope $\sum_i x_i$. At fixed $n$ apply these bounds to a minimizing sequence.
+\end{proof}
+
+\begin{theorem}[Three shock values]\label{three}
+If $E_n>0$, the unique best path has at most three distinct shocks. With three, the residuals have equal magnitude and alternate at all five sites. The multiplicities in increasing shock order have the following form:
+\[
+\begin{array}{c@{\qquad}c}
+ (+,-,+,-,+)& (a,1,c'),\quad a+c'=n-1,\\
+ (-,+,-,+,-)& (1,n-2,1).
+\end{array}
+\]
+Here $a,c'$ are positive integers. With two distinct shocks both repeated, the first residual pattern is necessary.
+\end{theorem}
+
+\begin{proof}
+Let $\rho$ be the rightmost active sign and $m$ the number of distinct shocks. One selection from each block gives $L_\rho\ge m$. Since $d_\rho\le4$ and optimality requires $d_\rho>L_\rho$, we have $m\le3$. If $m=3$, all five signs must alternate. Starting with $\rho$, any block assigned a minus in the three-letter word can contribute $-,+$ if repeated. Each later block can still contribute the next alternating sign. This would give $L_\rho\ge4$. Thus only the positions assigned plus can repeat. For two repeated blocks $L_-\ge4$ and $L_+\ge3$, forcing $d_-=5$ and $d_+=4$.
+\end{proof}
+
+Consider next the infimum over an unlimited number of resets. Finite products can converge to exponentials. The elementary distinction we need is between a block producing just linear growth in the log and two large blocks leaving nonzero quadratic curvature. These are familiar types of factors in limits of real-rooted polynomials \cite{erem}. The restriction on the remaining factors here comes from optimality at five sites.
+
+\begin{theorem}[Unrestricted reset count]\label{infinite}
+Suppose no finite path matches the data exactly. One of the following log wealth functions achieves the limiting error $E_\infty$ at the five sites:
+\begin{align}
+ f(\lambda)&=a+b\lambda+\sum_{\nu=1}^s m_\nu\log(1+\lambda z_\nu),
+       &&0\le s\le2,\label{drift}\\
+ f(\lambda)&=a+b\lambda-\gamma\lambda^2,
+       &&\gamma>0 .\label{gauss}
+\end{align}
+In \eqref{drift} the $z_\nu$ are distinct nonzero shocks in $J$ and the $m_\nu$ are positive integers. For two opposite signs both multiplicities are one. For two of the same sign the shock nearer zero is a singleton.
+
+For a candidate \eqref{drift} with positive error, insert a block of two zeros among the $z_\nu$ in sorted order. Optimality for $E_\infty$ is equivalent to failure of both tests on the active residual signs for this enlarged list. More generally any blocking subset gives the lower bound \eqref{dual}. For \eqref{gauss} with positive error the necessary and sufficient pattern is equal absolute residuals with signs $+,-,+,-,+$.
+\end{theorem}
+
+\begin{proof}
+Every function displayed is a limit of log wealths. Approximate the linear term by $N\log(1+\lambda b/N)$. For a quadratic take even $N$ and half of the shocks at each of $b/N\pm\sqrt{2\gamma/N}$. Taylor expansion gives the claimed limit.
+
+Take optimal finite paths with $n\to\infty$. Theorem \ref{three} applies at every count. Pass to a subsequence with a fixed number of blocks, convergent shocks and each multiplicity either fixed or tending to infinity. By Lemma \ref{compact} we may also pass to limits of $\log c$, the sum of shocks and their sum of squares. A growing block must approach zero. If there is just one growing block, its contribution to the first moment stays bounded. Its sum of squares thus vanishes. Its contribution to log wealth tends to a linear term. At most two nonzero blocks remain. The patterns in Theorem \ref{three} give precisely the stated restrictions when two remain.
+
+If two blocks grow, either these are the only blocks or they are the two extremes with a singleton between. All shock values tend to zero. The cubic remainder tends to zero because $\sum|x_i|^3\le\max |x_i|\sum x_i^2$. This gives \eqref{gauss} or its linear boundary, included in \eqref{drift}.
+
+For necessity in \eqref{drift}, keep $b$ fixed and vary the finite factors, including the two inserted zeros. Each altered function remains a limit of finite paths. A successful test would improve the limiting error. For sufficiency replace the exponential by the $N$ identical shocks $b/N$. For large $N$ the block occupies the position of the inserted zeros. It has exactly the same word capacities, since only the distinction between one and at least two matters. Apply \eqref{dual} to any proposed finite competitor, padding it with zeros to the same total count for all sufficiently large $N$. The selected nonzero residuals keep their signs and converge to the candidate residuals. Letting $N$ increase proves the bound for that competitor.
+
+For a quadratic with $\gamma>0$, the closure allows small changes in constant, linear and quadratic coefficients of either sign. It also permits an arbitrary cubic direction to first order. In fact, to add $\varepsilon h\lambda^3$, add $\log(1+\lambda z)$ with $z^3=3\varepsilon h$ and cancel its first two Taylor terms in the old quadratic. The remaining quadratic curvature stays strictly positive for small $\varepsilon$. The remainder is $O(\varepsilon^{4/3})$. Consequently any strict improvement at the active sites by a polynomial of degree at most three is possible. This requires five alternating active residuals at an optimum. To rule out the negative first sign, one can also add a negative quartic direction. Use the pair of shocks $\pm z$, cancel $-z^2\lambda^2$ and take $z^4=2\varepsilon h$ for $h>0$. The increment is $-\varepsilon h\lambda^4+O(\varepsilon^{3/2})$. Together with the cubic construction this gives every quartic direction with negative leading coefficient, including one with signs $-,+,-,+,-$.
+
+Finally, a positive first sign and full alternation suffice. The fourth divided difference of each $\log(1+\lambda x)$ is nonpositive by the fourth derivative, while that of the quadratic is zero. Improving all five errors would require a difference with signs $+,-,+,-,+$ and hence strictly positive fourth divided difference. This is impossible.
+\end{proof}
+
+The integer restriction persists in \eqref{drift}. In the S\&P 500 panel for January 2024 one limiting witness uses a block of 721,314 equal shocks and another of size one. The proof needs no cutoff on the total count. Conversely a limiting fit need not supply an exact finite path. A strict quadratic at five sites is itself an example. Its fourth divided difference vanishes, which for a finite product forces every shock to be zero.
+
+\section{Persistent charges and changing paths}\label{sec:cost}
+A separate cost for every product changes the test. If the costs may change freely each month, the least within-month log spread is $2E_n$. Indeed, for a fixed shock list the log residuals before choosing the scale have range $w$. Centering them gives maximum absolute error $w/2$. Moving the scale instead to make the smallest required deduction zero gives nonnegative log deductions of range $w$. Minimizing over the shocks proves the claim.
+
+A fund's expense schedule often persists. In that case the five adjustments that help in one month have to work in other months too. One could try to search over five charges and a separate set of daily shocks for every month. We eliminate the paths first, using a restriction on log curvature across leverage.
+
+\subsection{A sharp comparison between orders}
+For a list $A$ of $k+1$ distinct real sites, write
+\[
+ \dd_A f=\sum_{\lambda\in A}
+ \frac{f(\lambda)}{\prod_{\mu\in A,\ \mu\ne\lambda}(\lambda-\mu)}
+\]
+for the divided difference of order $k$. This is the leading coefficient of the interpolation polynomial of degree at most $k$. It vanishes on polynomials of lower degree. With $q+1$ sites in $A$ and even $2\le p<q$, define
+\[
+ T_p(f;A)=-\binom{q+1}{p+1}^{-1}
+ \sum_{\substack{B\subset A\\ |B|=p+1}}\dd_B f .
+\]
+
+\begin{theorem}[Curvature at several scales]\label{mixed}
+Let $f$ be the log of \eqref{product}, with daily factors positive on $A$. Then $T_p\ge0$ and
+\begin{equation}\label{hierarchy}
+ q\,|\dd_A f|\ \le\ \bigl(p\,T_p(f;A)\bigr)^{q/p}.
+\end{equation}
+The constant is sharp for every fixed choice of sites. For even $q$ the divided difference on the left is nonpositive. The inequalities extend to pointwise limits on $A$ and are invariant under adding an affine function.
+\end{theorem}
+
+\begin{proof}
+For a single shock put $f_x(\lambda)=\log(1+\lambda x)$. Differentiating $\log(1+u\lambda x)$ in $u$ and taking divided differences gives, for $|B|=k+1$ and $k\ge1$,
+\begin{equation}\label{integral}
+ \dd_B f_x=(-1)^{k-1}x^k\int_0^1
+ \frac{u^{k-1}}{\prod_{\lambda\in B}(1+u\lambda x)}\,du .
+\end{equation}
+Indeed the order-$k$ divided difference of $1/(1+u\lambda x)$ equals $(-ux)^k$ divided by the product in \eqref{integral}, by the two-endpoint recursion. Apply this to $u^{-1}(1-1/(1+u\lambda x))$.
+
+Write $m=q+1$, $d=q-p$, and let $S_j(u)$ be the elementary symmetric polynomial of degree $j$ in the $m$ positive numbers $1+u\lambda x$, divided by $\binom mj$. In particular $S_0=1$. Averaging the reciprocal product over $p+1$ sites amounts to taking the complementary product of $d$ entries and dividing by the full product. Thus $T_p(f_x;A)=|x|^p F(1)$, where
+\[
+ F(t)=\int_0^t u^{p-1}\frac{S_d(u)}{S_m(u)}\,du.
+\]
+Our key estimate is
+\begin{equation}\label{Symbound}
+ p F(t)\ge t^p S_d(t)^{-p/d}.
+\end{equation}
+To prove it, differentiate the normalized symmetric polynomials term by term to obtain $tS'_d=d(S_d-S_{d-1})$. The derivative of the right side of \eqref{Symbound} is $p t^{p-1}S_{d-1}/S_d^{1+p/d}$. Newton's inequalities give log concavity of $S_j$ in $j$, so $S_j^{1/j}$ decreases because $S_0=1$. In particular
+\[
+  S_{d-1} S_m\le S_d S_{m-1}
+ \le S_d^{1+(m-1)/d}=S_d^{2+p/d}.
+\]
+The derivative of the left side is therefore at least that of the right, and both start at zero. It follows that
+\[
+ \int_0^1 \frac{u^{q-1}}{S_m(u)}\,du
+ =\int_0^1\frac{u^d}{S_d(u)}F'(u)\,du
+ \le\int_0^1(pF(u))^{d/p}F'(u)\,du
+ =\frac{(pF(1))^{q/p}}{q}.
+\]
+Multiplying by $|x|^q$ proves \eqref{hierarchy} for one shock. For a sum of log factors use the triangle inequality and $\sum a_i^{q/p}\le(\sum a_i)^{q/p}$ for $a_i\ge0$. All sign claims follow from \eqref{integral}. For one nonzero shock tending to zero the integral in \eqref{integral} tends to $1/k$ for each $k$, so the ratio of the two sides of \eqref{hierarchy} tends to one.
+\end{proof}
+
+\subsection{A one-dimensional restriction shared by all months}
+Use the five sites $A=(-3,-2,-1,2,3)$, put $T=T_2(\,\cdot\,;A)$, $H=-\dd_A$, and write these linear functionals as row vectors in site order. Direct evaluation gives
+\begin{align*}
+ T&=(-130,114,35,70,-89)/1200,\\
+ H&=(-2,6,-5,2,-1)/120 .
+\end{align*}
+Theorem \ref{mixed} reads $T(f)\ge0$ and $0\le H(f)\le T(f)^2$. In particular, a month of very little curvature has almost no latitude in its fourth divided difference. Write $\kappa_T=73/400$ and $\kappa_H=1/15$ for the sums of positive weights. A vector of range at most $D$ has absolute transforms at most $\kappa_T D$ and $\kappa_H D$, since each row sums to zero.
+
+Fix a benchmark. For month $m$ let $y_m$ be the vector of reported log wealths, and let $\tau_m$ be its length in years. We ask whether some path at any reset count can have log wealths
+\begin{equation}\label{model2}
+ f_m(\lambda_j)=y_{mj}+e_{mj}+\tau_m d_j+a_m+b_m\lambda_j .
+\end{equation}
+Here $d$ is a vector of annual log charges common to all months with $\max d_j-\min d_j\le D$. A common shift is immaterial, so allowing either sign for the charges has the same effect as requiring nonnegative charges. The intercept and slope may vary freely each month. This extra slope even permits deviations linear in exposure outside the original funding model. The errors $e_{mj}$ allow reporting precision and a stated additional tolerance.
+
+Obtain outer bounds $\overline T_m,\underline H_m,\overline H_m$ on $T(y_m+e_m)$ from above and $H(y_m+e_m)$ from both sides, respectively. Put $V_m=\overline T_m+\tau_m\kappa_T D$. If $V_m<0$, the month is impossible. Otherwise the same number $h=H(d)$ must belong to every interval
+\begin{equation}\label{interval}
+ I_m(D)=[-\kappa_HD,\kappa_HD]\cap
+ \left[-\frac{\overline H_m}{\tau_m},\
+       \frac{V_m^2-\underline H_m}{\tau_m}\right].
+\end{equation}
+Indeed $0\le H(y_m+e_m)+\tau_m h\le V_m^2$. For an impossible month take $I_m=\varnothing$. Among $M$ months at least
+\begin{equation}\label{discard}
+ M-\max_{h\in\mathbb R}\#\{m:h\in I_m(D)\}
+\end{equation}
+must be dropped. A sweep of the endpoints computes the maximum, counting starts before ends at a tie. This is a lower bound on exclusions. It relaxes the dependence of $T(d)$ and $H(d)$ on one another and uses only a necessary condition on the shocks. Resetting $d$ every calendar year gives the sum of the annual bounds.
+
+There is also a two-month certificate. If month $i$ forces a high lower endpoint and month $j$ has little room at the top, compatibility requires
+\begin{equation}\label{two}
+ D\ \ge\
+ \frac{\sqrt{\max\{0,\underline H_j-(\tau_j/\tau_i)\overline H_i\}}
+       -\overline T_j}{\tau_j\kappa_T}.
+\end{equation}
+The two dates may have very different index returns. Only the annual charge vector links them.
+
+\section{Returns, clocks and comparison models}\label{sec:data}
+\subsection{The panel}
+We take five families of ProShares exchange-traded funds (ETFs) with daily targets at the same five leverage levels \cite{issuer}. Each row of Table \ref{tickers} defines one benchmark. A panel below consists of one such row for one calendar month. We selected these complete, long-running families to make comparisons at fixed sites. The results describe this balanced sample from one issuer. They say little about the frequency of violations in the population of funds launched and liquidated over the period.
+
+\begin{table}[htbp]\centering
+\caption{Daily targets and fund tickers}\label{tickers}
+\begin{tabular}{lccccc}
+\toprule
+Benchmark&$-3$&$-2$&$-1$&$+2$&$+3$\\
+\midrule
+\tabinput{results/families.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The public observations are Form N-PORT monthly total returns, item B.5.a \cite{form,sec}. We use a pinned Parquet conversion of the Securities and Exchange Commission (SEC) quarterly data sets \cite{mirror}. The \rep\ identifies the revision, all 84 input hashes and the 25 series and class identifiers. We joined submission, fund and monthly total return records by accession and checked the class identifier for each series. We retained every match for these series from the fourth filing quarter of 2019 through the third quarter of 2026. The result has 675 distinct public filings of type NPORT-P, with one value per fund and month after expansion. We used the structured conversion directly. The checks below do not include a transcription check against every original XML filing.
+
+The three return columns are in chronological order, ending with the report month. We divide the percentage by 100 and add one, without rounding. Each series supplies 81 consecutive monthly returns from September 2019 through May 2026. We first analyzed 78 months through February 2026, then processed the last 25 reports, dated May 31 and filed July 28, as a separate extension. This split records the order of analysis. All results are descriptive. The extension was already public when the study began.
+
+The session count ranges from 19 to 23, with early closes counted as one session. The calendar includes the January 9, 2025 closure. Monthly counts agree with all 1,694 trading dates in the daily Fama--French three-factor file \cite{french}. A separate check against the issuer's historical net asset value (NAV) file \cite{issuer} found the same counts in all 2,025 fund-months and matching consecutive closing and prior NAVs within each month. The product of NAV relatives omits cash distributions. We use it as a check on dates and on a large discrepancy below. The estimates always use the reported total returns.
+
+\subsection{Two familiar benchmarks}
+Let $y_j=\log g_j$. We compare the exact product family with all concave log wealth curves and with log wealths $a+b\lambda-\gamma\lambda^2$, $\gamma\ge0$. The former contain every log product. The latter include the quadratic relation associated with constant leverage in a diffusion and lie in the closure as the count grows. At a fixed count neither the quadratic family nor the product family need contain the other.
+
+For all concave curves the least log error is half the largest positive vertical gap between a chord and an intervening observation, with zero included. Any fit of error $u$ can reduce a gap by at most $2u$. Conversely, the least concave majorant at each site is the largest chord value there, counting the site itself. This follows by taking the upper boundary of the convex hull of the plotted points. Shifting the majorant down by half the largest gap attains the bound.
+
+For the concave quadratic use the dual formula
+\begin{equation}\label{quad}
+ \max\left\{v\cdot y:\ \|v\|_1\le1,\
+ \sum_j v_j=\sum_j\lambda_jv_j=0,\quad
+ \sum_j\lambda_j^2v_j\ge0\right\}.
+\end{equation}
+To see this, a vector in the display has nonpositive pairing with every model vector. Hence its objective is a lower bound on the distance in the maximum norm. At positive distance, separate the open ball of that radius about $y$ from the closed cone of model vectors and normalize the separating normal to have unit $\ell^1$ norm. This gives equality. The zero vector covers distance zero.
+
+In each orthant the norm bound is linear. At a nonzero maximizing vertex with slack in the last constraint there are at most three nonzero entries, by the two equalities and the tight norm constraint. Their direction is the chord violation on a triple. With equality in the last constraint the support has at most four sites. On four distinct sites the weights are proportional to
+\[
+ \frac{1}{\prod_{i\ne j}(\lambda_j-\lambda_i)}
+\]
+over those sites, with either sign. These exhaust the possibilities because a Vandermonde matrix on distinct sites has full column rank up to the number of moment constraints. We evaluate the directions by integer powers of rational gross returns and enclose the implied ratios by bisection.
+
+\subsection{Numerical standard}
+Each positive $R_n$ and $R_\infty$ reported for the main sample has lower and upper bounds separated by at most $2\cdot10^{-7}$ basis points. Each zero at a finite count has a real-root certificate. We also verified all five leave-one-fund-out results for each panel, keeping the daily positivity restriction on $[-3,3]$ even if an extreme fund is removed. When all five fit, restriction gives the five smaller fits immediately. The appendix gives the checks, including an experiment that lets each reported percentage vary independently by half a unit in its sixth decimal place.
+
+\section{What the five returns rule out}\label{sec:results}
+
+\begin{table}[htbp]\centering
+\caption{Minimum simultaneous error in 405 panels}\label{models}
+\begin{tabular}{lrrrrr}
+\toprule
+Log wealth model & Positive & Above 1 & Median & 90th pct. & Maximum\\
+\midrule
+\tabinput{results/models.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\begin{minipage}{.96\linewidth}
+Errors are in multiplicative basis points. The first two columns count panels. Percentiles use rank $\lceil pN\rceil$ in ascending order. The last row uses the infimum over all finite counts.
+\end{minipage}
+\end{table}
+
+Log concavity accepts 390 of the 405 panels exactly (Table \ref{models}). The finite product accepts 26. Thus 364 panels pass the chord tests but fail the joint path test. At the other extreme a concave quadratic misses all 405. A finite product improves on its error in 403 panels. The exceptions, the Dow Jones Industrial Average (DJIA) in September 2020 and the S\&P 500 in January 2024, illustrate the absence of nesting. In the latter panel the quadratic error is 1.48146 basis points and the 21-session error is 1.48252. The unrestricted error falls to 1.48115.
+
+Changing the count rarely accounts for much of the discrepancy. The median of the paired differences $R_n-R_\infty$ is 0.00836 basis points. This differs from subtracting the medians in Table \ref{models}. The difference exceeds 0.1 basis points in 48 panels, half a basis point in seven, and one basis point only in March 2020 for the S\&P 500. Of the 379 positive session-count errors, 118 are certified with two distinct shock values and 261 with three.
+
+\begin{table}[htbp]\centering
+\caption{Discrepancies by benchmark and sample period}\label{groups}
+\begin{tabular}{lrrrrrr}
+\toprule
+Sample & Panels & $R_n>0$ & $R_\infty>0$ & $R_n>1$ & Joint only & Median\\
+\midrule
+\tabinput{results/groups.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\begin{minipage}{.96\linewidth}
+Joint only counts panels with $R_n>0$ in which every four-fund selection fits exactly. The median is for $R_n$ in basis points. The last three months are March through May 2026.
+\end{minipage}
+\end{table}
+
+\subsection{How much does the fifth fund add?}
+The joint restriction frequently uses all five observations (Table \ref{groups}). The distinction survives an allowance for small discrepancies. At one basis point, 150 panels fail and in 44 of them every four-fund selection passes at that same tolerance (Table \ref{hold}). In all 150, some single omission brings the error within one basis point. The fund to omit can differ from month to month.
+
+\begin{table}[htbp]\centering
+\caption{How many of the five omissions still leave a failure?}\label{hold}
+\begin{tabular}{rrrrrrrr}
+\toprule
+Tolerance & Five fail & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+\tabinput{results/holdout.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\begin{minipage}{.94\linewidth}
+The first column gives a common tolerance in basis points. The six counts on the right partition the failures of the joint test. Column 0 counts panels repaired by every omission. Column 5 counts panels repaired by none.
+\end{minipage}
+\end{table}
+
+Omitting the $-2$ fund leaves 107 exact failures. Omitting the $+3$ fund leaves 205. These counts reflect more than the identity of the omitted fund. Dropping a leverage changes the geometry of the interpolation problem. In the 146 exact joint-only failures, every fund can be the last observation to spoil the fit.
+
+\begin{table}[htbp]\centering
+\caption{Three cases, in increasing order of leverage}\label{cases}
+\begin{tabular}{lrrrrr}
+\toprule
+Panel& $-3$ & $-2$ & $-1$ & $+2$ & $+3$\\
+\midrule
+\tabinput{results/cases.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\begin{minipage}{.97\linewidth}
+SP denotes the S\&P 500 and MC the S\&P MidCap 400. Each first row gives the filed return in percent. Each second row gives $10^4(\log g_j-\log P_j)$ at a certified session-count witness. The log errors and the multiplicative errors in Table \ref{models} use different units.
+\end{minipage}
+\end{table}
+
+Here is a short certificate for the October 2022 example that can be checked directly from the first page. Use the following rounded path with the decimals read exactly:
+\begin{align*}
+ P(z)={}&1.00121073(1-0.05457738z)\\
+       &{}\cdot(1+0.003936903z)^{19}(1+0.05822800z).
+\end{align*}
+Substitution at the five sites gives $10^4(g_j/P_j-1)$, to four decimals, of
+\[
+ -1.8058,\quad 1.8062,\quad -1.8059,\quad 1.8061,\quad -1.8060 .
+\]
+The fitted-to-reported ratios at the negative entries give discrepancies between 1.805 and 1.807 basis points as well. A simultaneous improvement needs signs $-,+,-,+,-$. The available lengths are $L_-=3$ and $L_+=4$, while the required degrees are $d_-=4$ and $d_+=5$. Thus $1.805<R_{21}<1.807$. Keeping more digits in the path gives the bounds $1.8061901\le R_{21}\le1.8061903$ in the archive. Every path explaining four observations exactly must miss the fifth by at least the lower bound.
+
+The largest discrepancy, MC in January 2022, works differently. The path has 19 shocks near $-0.0069504$ and one near $0.0573495$. The requests $-,+,-,+$ at $-3,-2,-1,3$ need degrees $d_+=3$, $d_-=4$. The available lengths are two and three, respectively. These four observations suffice to certify the 26.47005 basis point discrepancy to five decimals. All five issuer NAV changes for this particular panel lie within 0.038 basis points of the filed simple returns. The check makes an error of month alignment a poor explanation for this case. It does not distinguish among trading, financing and valuation effects.
+
+\subsection{When extra resets suffice}
+Exactly six panels fail at the session count yet fit at some larger finite count (Table \ref{extra}). For each we exhibit a path at the first such count $m$ and a strictly positive lower bound at $m-1$. Padding rules out all smaller counts at once. The other 373 failures have positive lower bounds even in the limit.
+
+\begin{table}[htbp]\centering
+\caption{First exact fits beyond the session count}\label{extra}
+\begin{tabular}{llrrrrr}
+\toprule
+Index & Month & $n$ & $R_n$ & First $m$ & $R_{m-1}$ & Range of $m$\\
+\midrule
+\tabinput{results/extra.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\begin{minipage}{.96\linewidth}
+DJ is the DJIA, ND the Nasdaq-100 and RU the Russell 2000. Errors are in basis points. The last column gives the extremes under simultaneous variation of all five reports within the precision bands.
+\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\input{results/figure.tex}
+\caption{S\&P 500, March 2020. Minimum error at each reset count from 3 to 34. The right panel enlarges the final 16 counts. Dots represent integer counts. The dashed line marks the 22 trading sessions.}\label{profile}
+\end{figure}
+
+In March 2020 the SP lower bound at 22 resets uses ten shocks near $-0.067849$, one near $0.016831$ and eleven near $0.051588$. This time the first requested sign is positive. Four selections starting with plus are impossible. Five starting with minus are also impossible. Figure \ref{profile} traces the gain from relaxing the clock one reset at a time. There is still a gap of 0.04593 basis points at 33 resets. The 34-reset explanation is a counterfactual factorization of the five numbers. It tells us nothing about the actual frequency of a manager's trades.
+
+The six-decimal precision experiment changes none of the 405 classifications at the session count or over all counts. Among all 32 panels with an exact finite fit the first count can change in two. For the Nasdaq-100 in May 2025 it ranges from 96 to 102. For the S\&P 500 in October 2020 it ranges from 10 to 11, both below the session count. Thus the count at the boundary is more sensitive than the binary fit decision.
+
+\section{Can a stable schedule of charges repair the fit?}\label{sec:stable}
+Annualize the smallest monthly spread $2E_n$ by dividing by the fraction of a 365-day year in the calendar month. Across the sample the median annualized spread is 15.12 log basis points, the 90th percentile is 74.11 and 25 panels exceed 100. This first calculation permits an entirely new charge vector each month. We now require the same vector for all months on one index, but allow the extra monthly intercept and slope in \eqref{model2} and release the reset count.
+
+For a tolerance $v$ set $\delta=5\cdot10^{-9}$ in gross wealth and $\eta=\log(1+10^{-4}v)$. At each site replace the reported log wealth by the interval
+\[
+ [\,\log(g_j-\delta)-\eta,\ \log(g_j+\delta)+\eta\,].
+\]
+Compute the extremes of each linear functional separately on this box. This allows both the precision perturbation and the additional discrepancy $v$, even when $v$ is positive. We express annual rates as continuously compounded basis points. The caps below are sensitivity parameters, with no use of a fund's posted fee in constructing the test.
+
+\begin{table}[htbp]\centering
+\caption{Two-month bounds and minimum exclusions by index}\label{pairs}
+\begin{tabular}{lllrrrrr}
+\toprule
+& & &\multicolumn{2}{c}{Spread must exceed}&\multicolumn{3}{c}{Exclusions at 100}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Index & Month $i$ & Month $j$ & $v=0$ & $v=1$ & $v=0$ & $v=1$ & Yearly, 1\\
+\midrule
+\tabinput{results/pair.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\begin{minipage}{.97\linewidth}
+The two rates are strict lower bounds in annual log basis points from \eqref{two} if both months are to be explained. All exclusion counts are lower bounds from \eqref{discard} over 81 months. The last column allows a new charge vector every January.
+\end{minipage}
+\end{table}
+
+Table \ref{pairs} identifies two months per index that impose large required spreads. For example, the S\&P 500 in June 2022 puts a floor on the fourth divided difference adjustment. January of that year has too little second-order curvature to accommodate this floor. With $v=1$, June gives $\overline H_i<-0.00001435$. January gives $\underline H_j>0.00001172$ and $\overline T_j<0.001525$. Substituting even these weaker bounds in \eqref{two}, with 30 and 31 calendar days respectively, requires a spread above 2,340 annual log basis points. The tighter calculation in Table \ref{pairs} gives 2,341. The size of this bound measures the strain on a fixed-charge explanation. We use it to test the model without estimating any fund's expense ratio.
+
+Perhaps only a few extreme reports need special treatment. For each index, allow the analyst to select the most favorable common $h$ in \eqref{interval} after seeing every observation. Table \ref{sens} counts the panels that still have to be removed. At a cap of 100 annual basis points and an additional monthly allowance of one basis point per fund, at least 95 of the 405 panels have to go. This count is the same with a session clock. The 95 arise even though only 11 intervals in the calendar calculation are individually empty. The extra force comes from requiring the nonempty intervals to overlap.
+
+\begin{table}[htbp]\centering
+\caption{Minimum number of panels to set aside under persistent charges}\label{sens}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Clock & $v$ & Cap 50 & Cap 100 & Cap 500 & Yearly & Off-quarter & Since 2021\\
+\midrule
+\tabinput{results/sensitivity.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\begin{minipage}{.97\linewidth}
+The clock is calendar days divided by 365 or sessions divided by 252. The three cap columns use all 405 panels. Each of the last three columns separately modifies the cap-100 calculation. Yearly allows a fresh vector per index and calendar year. Off-quarter excludes March, June, September and December (270 panels retained). Since 2021 uses 325 panels. All entries after $v$ are lower bounds.
+\end{minipage}
+\end{table}
+
+With a fresh charge vector each January, at least 60 exclusions remain. Omitting every quarter-ending month also leaves at least 60 among the 270 remaining panels. Starting in January 2021 leaves at least 90 among 325. Each calculation gives the analyst a new choice of the best charge adjustment for the restricted problem. Raising the monthly allowance to two basis points reduces the full-sample calendar bound from 95 to 39. The magnitudes of the permitted discrepancies matter substantially.
+
+\subsection*{Interpretation}
+A path test provides a lower bound on the specification error that remains after optimizing over the unknown daily history. The bound deliberately favors the product model. It allows fictitious daily paths, unconstrained common scale and, in the persistent-charge exercise, a free linear adjustment in leverage. A failed test concerns those joint restrictions. It neither establishes failure of a stated daily investment objective nor assigns an error to one fund. A passed test is weaker still. Four observations can agree exactly on some path while every explanation of the fifth requires revising that path. This is why the availability of a full cross-section changes the question one can ask of monthly data.
+
+\appendix
+\section{How to verify the numbers}\label{sec:verify}
+The \rep\ separates the search for candidate paths from the checks on the resulting decimals. The main checks read only the filing extract, the calendar and the witness files. They use rational arithmetic and integer bounds on logarithms. No conclusion depends on a nonlinear solver declaring convergence or on a numerical search exhausting the parameter space.
+
+\subsection{Locating candidates}
+For a proposed list of shocks compute the five residuals with $c=1$. The optimal $\log c$ is the midpoint of the smallest and largest. At full alternation the residual at site $i$ equals that at $i+2$. Define
+\[
+ A_i(x)=\log\frac{1+\lambda_{i+2}x}{1+\lambda_i x},
+ \qquad h_i=\log\frac{g_{i+2}}{g_i},\qquad i=1,2,3 .
+\]
+For three blocks with multiplicities $w_\nu$ we solve
+$\sum_\nu w_\nu A_i(x_\nu)=h_i$. Theorem \ref{three} limits the multiplicity lists. Each $A_i$ is increasing. For example, with two unknown shocks $x<y$ one can first keep the weighted sum of $A_1$ fixed. The derivative of the weighted sum of $A_2$ with respect to $x$ has the sign of
+\[
+ \frac{A'_2(x)}{A'_1(x)}-\frac{A'_2(y)}{A'_1(y)} .
+\]
+This is positive, since the ratio is a positive constant times
+$(1+\lambda_1 x)(1+\lambda_3 x)/((1+\lambda_2 x)(1+\lambda_4 x))$,
+a product of decreasing positive ratios. This gives a nested scalar search. For smaller active sets we use the corresponding differences between sites of the same residual sign. In \eqref{drift} we subtract normalized secants to eliminate $b$. For exact fits we also use damped least squares to propose shocks. A numerical candidate is accepted only after the separate tests below.
+
+\subsection{Positive discrepancies}
+The stored finite witnesses contain decimal scales and shocks with integer multiplicities. Read the decimals as exact rationals. For each quoted value form
+\[
+ q_j=P(\lambda_j)/g_j,\qquad v_j=10^4\bigl(\max(q_j,1/q_j)-1\bigr).
+\]
+Round $\max v_j$ upward to a multiple $U$ of $10^{-7}$ and let $L=U-2\cdot10^{-7}$. Require $L>0$. Use only sites with $v_j\ge L$, with prescribed sign positive for $q_j<1$ and negative for $q_j>1$. The checker searches subsets for one failing both sign tests. If found, the true minimum lies in $[L,U]$ by \eqref{dual}. The word lengths are computed by keeping all attainable lengths after each block, allowing zero or one new selection or two if the next requested letter is minus and the block is repeated. The same procedure works for a four-fund subproblem without shortening the safe leverage interval.
+
+For the unrestricted lower bound use \eqref{drift} and the inserted block in Theorem \ref{infinite}. The checker encloses each logarithm at integer scale $10^{30}$. For $a>1$ put $z=(a-1)/(a+1)$ and use
+\[
+ 0\le\log a-2\sum_{k=0}^{s-1}\frac{z^{2k+1}}{2k+1}
+ \le\frac{2z^{2s+1}}{(2s+1)(1-z^2)}.
+\]
+Round each retained term down and add one unit per term plus one for the tail once its bound is at most one unit. For $a<1$ use the reciprocal. Testing the resulting intervals against enclosures of $\log(1+L/10^4)$ and $\log(1+U/10^4)$ verifies both endpoints. The same logarithm bounds enter the persistent-charge analysis. All tests of \eqref{interval} use rational endpoints rounded outward. The strict integer bounds in Table \ref{pairs} are checked by disjointness of the two indicated intervals even before the cap on $|H(d)|$ is applied.
+
+\subsection{Exact fits and reported precision}
+For $k+1$ sites, fix $n-k$ rational shocks and divide the gross observations by their product at each site. Interpolate the residual values by the unique polynomial $Q$ of degree at most $k$. Check $Q(0)>0$ and evaluate the polynomial $t^kQ(-1/t)$ at $k+1$ rational cuts strictly between $-1/3$ and $1/3$. Opposite nonzero signs at consecutive cuts give $k$ real roots $t_i$ in the safe interval. Hence
+\[
+ Q(\lambda)=Q(0)\prod_{i=1}^k(1+\lambda t_i).
+\]
+This certifies equality at every site even when some shocks are irrational. Here $k=4$ for the full panel and $k=3$ for an omission. For each finite first count $m$ we separately check a positive discrepancy at $m-1$.
+
+In the precision experiment a single admissible path at each of the $2^5$ corners of a gross-return box suffices for the entire box. To see this, put the finitely many paths inside a common compact safe shock interval. Fill in every edge with Theorem \ref{range}. Next, hold one edge coordinate fixed and fill the parallel segments between the corresponding points. Iterate over coordinates. No linear interpolation of paths is required.
+
+For exclusion on the whole box, use a blocking subset for which the path values are strictly on the same side of each relevant observation throughout the box. For a limiting lower bound $L$ in basis points the sufficient margin is
+\[
+ \min_j g_j\,\frac{L}{10^4+L}>\delta .
+\]
+This preserves all selected directions with positive separation. For each first count that varies, one corner attains its minimum, a whole-box exclusion holds one count lower, all corners fit at the maximum and one corner fails immediately below it. The intervals reported for the first count give the two attainable extremes.
+
+\subsection{Reproducing a single panel}
+For October 2022 take the five SP class identifiers in the archive's \texttt{funds.csv}. Their reports for November 30, 2022 supply October in the second return column of \texttt{filings.csv}. Use the key \texttt{SP\_2022-10} in \texttt{witness.json} for the five-site path and in \texttt{omissions.json} for the five cubic certificates, ordered by omitted leverage. The table \texttt{panels.csv} gives both ends of each error enclosure. Repeating the calculation from the filings grouped by class, with the three months assigned in reverse order from the report month, gives the same 405 panels. The archive also implements a second calculation of the charge bounds using divided-difference recursion and a direct interval count.
+
+\Needspace{9\baselineskip}
+\section*{Acknowledgment}
+Zirun Nie proposed a program of reproducible financial research using public data. Astra, an OpenAI Codex assistant, selected the cross-fund question, developed the mathematical arguments, assembled the filing extract, wrote and ran the search and verification programs, and drafted the manuscript. The cases in which every four-fund combination passed led to the distinction between a joint incompatibility and an error attributable to a particular fund.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{vand}
+J. Acevedo, G. Blekherman, S. Debus and C. Riener.
+\href{https://doi.org/10.1007/s10208-025-09718-6}{The wonderful geometry of the Vandermonde map}.
+\emph{Foundations of Computational Mathematics}, published online 2025.
+
+\bibitem{az}
+M. Avellaneda and S. Zhang.
+\href{https://doi.org/10.1137/090760805}{Path-dependence of leveraged ETF returns}.
+\emph{SIAM Journal on Financial Mathematics} \textbf{1} (2010), 586--603.
+
+\bibitem{brown}
+H. Brown.
+\href{https://arxiv.org/abs/2301.03186}{Long-term returns estimation of leveraged indexes and ETFs}.
+arXiv:2301.03186, 2023.
+
+\bibitem{das}
+R. Das.
+\href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7362819}{Beyond return ratios: Identification, partial identification, and mechanism evidence in leveraged ETFs}.
+SSRN 7362819, August 2026.
+
+\bibitem{erem}
+A. Eremenko.
+\href{https://www.math.purdue.edu/~eremenko/dvi/kent.pdf}{Topics in entire functions. Lectures in Kent University}.
+Lecture notes, 2015, Section 1.
+
+\bibitem{french}
+K. R. French.
+\href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html}{Data Library}.
+Fama/French 3 Factors, daily file. Dates used for calendar verification.
+
+\bibitem{gm}
+P. Guasoni and E. Mayerhofer.
+\href{https://doi.org/10.1080/14697688.2023.2222753}{Leveraged funds: robust replication and performance evaluation}.
+\emph{Quantitative Finance} \textbf{23} (2023), 1155--1176.
+
+\bibitem{ms}
+C. Murray and M. Sammon.
+\href{https://arxiv.org/abs/2610.39097}{Measuring longer-horizon leveraged ETF performance}.
+arXiv:2610.39097, 2026.
+
+\bibitem{issuer}
+ProShares.
+\href{https://www.proshares.com/strategies/leveraged-and-inverse}{Leveraged and inverse ETFs} and
+\href{https://www.proshares.com/resources/data-downloads}{Data downloads}.
+The archive lists the individual fund pages by ticker.
+
+\bibitem{rice}
+J. R. Rice.
+\href{https://nvlpubs.nist.gov/nistpubs/jres/64B/jresv64Bn2p91_A1b.pdf}{Criteria for the existence and equioscillation of best Tchebycheff approximations}.
+\emph{Journal of Research of the National Bureau of Standards} \textbf{64B} (1960), 91--93.
+
+\bibitem{rs}
+C. Riener and R. Schabert.
+\href{https://arxiv.org/abs/2203.08727}{Linear slices of hyperbolic polynomials and positivity of symmetric polynomial functions}.
+arXiv:2203.08727, 2022.
+
+\bibitem{mirror}
+trader298.
+\href{https://huggingface.co/datasets/trader298/sec-nport}{SEC N-PORT}, Parquet conversion on Hugging Face, CC0-1.0.
+Revision \texttt{a9ace4083d364415e6e558c3514d9e6aa3519519}.
+
+\bibitem{form}
+U.S. Securities and Exchange Commission.
+\href{https://www.sec.gov/about/forms/formn-port.pdf}{Form N-PORT}, Part B, item B.5.a, monthly total returns.
+
+\bibitem{sec}
+U.S. Securities and Exchange Commission.
+\href{https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets}{Form N-PORT data sets}, 2019 Q4 through 2026 Q3, and
+\href{https://www.sec.gov/files/nport_readme.pdf}{data documentation}, Section 5.7.
+\end{thebibliography}
+\end{document}

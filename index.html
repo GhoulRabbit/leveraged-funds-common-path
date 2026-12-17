@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing for a common return path across leveraged funds · Zirun Nie</title>
+<meta name="description" content="Can monthly returns of daily-reset leveraged and inverse ETFs share any daily path? Sharp joint tests of 25 ProShares funds using Form N-PORT and an interactive comparison of 405 panels.">
+<meta name="citation_title" content="Testing for a common return path across leveraged funds">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/17">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/leveraged-funds-common-path/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/leveraged-funds-common-path/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Testing for a common return path across leveraged funds","alternativeHeadline":"五只杠杆基金的回报能否来自同一条路径","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"CollegeOrUniversity","name":"Tsinghua University"}},"inLanguage":"en","datePublished":"2026-12-17","version":"1.0","url":"https://ghoulrabbit.github.io/leveraged-funds-common-path/","encoding":{"@type":"MediaObject","contentUrl":"https://ghoulrabbit.github.io/leveraged-funds-common-path/paper.pdf","encodingFormat":"application/pdf"},"keywords":["leveraged ETF","inverse ETF","daily reset","compounding","SEC Form N-PORT","minimax approximation","杠杆基金","反向基金","路径依赖"]}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142726;--sea:#065d55;--dim:#49605c;--rule:#c4cfca;--wash:#e7f1ec;--hot:#933e20;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{color:var(--ink);background:#fbfbf8;font:1.17rem/1.56 Georgia,"Times New Roman",serif;max-width:920px;margin:auto;padding:clamp(24px,5vw,65px) max(18px,4vw)}
+header,footer,nav,.meta,section,button,select{font: .99rem/1.5 var(--sans)}
+header,footer,small,.meta{color:var(--dim)}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;letter-spacing:.08em;font-size:.82rem;text-transform:uppercase;border-top:2px solid;padding-top:.9rem}
+h1,h2{font:normal 1.8rem/1.14 Georgia,serif;letter-spacing:-.02em;margin:1.2em 0 .45em}
+h1{font-size:clamp(2.1rem,5.4vw,3.5rem);margin:.55em 0 .27em;max-width:23ch;text-wrap:balance}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--hot)}
+:focus-visible{outline:3px solid #cb6c3b;outline-offset:3px}
+nav,.chooser{display:flex;align-items:center;flex-wrap:wrap;gap:.8em 1.2em}
+nav{margin:1.5rem 0 2rem}
+nav a:first-child{background:#133f3a;color:white;text-decoration:none;padding:.62em 1.14em;border-radius:3px}
+section{border-block:1px solid var(--ink);margin-top:2.2em;padding:.3em 0 1.1em;font-variant-numeric:tabular-nums}
+section h2{margin-top:.65em}
+.chooser{margin:1.3rem 0}
+select,button{border:1px solid #7c918a;background:#fff;color:var(--ink);padding:.45em .78em;border-radius:3px;cursor:pointer}
+label{display:grid;gap:.2em;font-size:.86rem;color:var(--dim)}
+.metric{background:var(--wash);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,208px),1fr));gap:.65rem;padding:1rem}
+.metric span,th{color:var(--dim);font-weight:500;font-size:.85rem}
+.metric strong{display:block;font-size:1.04rem;font-weight:600;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:.58em .24em;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tbody th{color:var(--ink);font-size:inherit;font-weight:600}
+td:last-child{font-size:.96em}
+.fit{color:var(--sea)}.miss{color:var(--hot)}
+#verdict{font:normal 1.28rem/1.4 Georgia,serif;margin:1.15rem 0 .6rem}
+p[lang=zh-Hans]{font:1.06rem/1.82 "Songti SC",SimSun,serif}
+footer{border-top:1px solid var(--rule);margin-top:2.2rem;padding-top:1rem;overflow-wrap:anywhere}
+footer button{font-size:.85rem}
+@media(max-width:540px){table{font-size:.81rem}td:last-child{max-width:9em;overflow-wrap:anywhere}th{font-size:.77rem}body{font-size:1.09rem}nav{gap:.85rem}nav,.meta,select{font-size:.9rem}.metric{grid-template-columns:1fr}.metric strong{font-size:.97rem}}
+@media print{body{padding:0;color:black;background:white}button,nav{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><span>Financial economics &nbsp; / &nbsp; Preprint</span><span>17 December 2026 &nbsp; · &nbsp; v1.0</span></header>
+<main>
+<h1>Testing for a common return path across leveraged funds</h1>
+<div class="meta">Zirun Nie &nbsp; · &nbsp; Qiuzhen College, Tsinghua University</div>
+<nav aria-label="Research materials">
+<a href="paper.pdf">Read the paper</a>
+<a href="https://github.com/GhoulRabbit/leveraged-funds-common-path/tree/v1.0">Code &amp; data</a>
+<a href="results/panels.csv">Panel CSV</a>
+<a href="https://github.com/GhoulRabbit/leveraged-funds-common-path/blob/v1.0/REPLICATION.md">Replication</a>
+<a href="REPRODUCED.txt">Checks</a>
+</nav>
+<p>Can the monthly returns of five daily-reset ETFs on the same index come from a single sequence of daily returns and funding rates? In October 2022, removing any one of the five S&amp;P 500 funds gives an exact fit over 21 sessions. Put it back and the least error exceeds 1.80619 basis points, even when we are free to invent the path.</p>
+<p>This happens in 146 of the 405 index-months in our sample of 25 leveraged and inverse funds. The conflict is with a stylized model. The test uses no actual index returns and does not tell us why a fund deviates.</p>
+<section aria-labelledby="panelTitle">
+<h2 id="panelTitle">What changes when one fund is removed?</h2>
+<div id="explorer" hidden>
+<div class="chooser">
+<label>Benchmark
+<select id="index"><option value="SP">S&amp;P 500</option><option value="ND">Nasdaq-100</option><option value="DJ">DJIA</option><option value="RU">Russell 2000</option><option value="MC">S&amp;P MidCap 400</option></select>
+</label>
+<label>Month<select id="date"></select></label>
+<button id="march" type="button">S&amp;P 500 · Mar 2020</button>
+<button id="october" type="button">S&amp;P 500 · Oct 2022</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="metric">
+<div><span id="count">Session count</span><strong id="fixed"></strong></div>
+<div><span>Any reset count</span><strong id="free"></strong></div>
+<div><span>Fewest resets for an exact fit</span><strong id="least"></strong></div>
+</div>
+<p id="verdict"></p>
+</div>
+<table aria-label="Reported returns and four-fund errors">
+<thead><tr><th scope="col">Fund</th><th scope="col">Target</th><th scope="col">Return</th><th scope="col">Error without this fund</th></tr></thead>
+<tbody id="omit"></tbody>
+</table>
+<p><small>Errors are in multiplicative basis points. The top row uses all five funds. The last column removes each fund in turn while keeping the session count fixed. Each interval encloses the optimum. A zero is an exact fit.</small></p>
+</div>
+<p id="backup">See the <a href="results/panels.csv">full table</a> for the joint errors and each of the five omission tests from September 2019 through May 2026.</p>
+</section>
+<h2>The restriction on returns</h2>
+<p>For leverage λ, terminal wealth takes the form <i>c</i> ∏<sub>i</sub> (1 + λ<i>x</i><sub>i</sub>), with positive <i>c</i> and positive factors throughout the leverage interval. We minimize the largest ratio between model and reported wealth in either direction. An error of one basis point permits a factor of 1.0001.</p>
+<p>For <i>n</i> resets and compact bounds on each ordered shock that keep every factor positive, any infeasible set of closed positive wealth bands at distinct sites has an infeasible subset of at most <i>n</i> + 2 bands. This bound is sharp. With only strict positivity on [−3, 3] at the five targets in the study, an optimum of positive error uses at most three distinct shocks. The paper also describes the limiting fits as the number of resets grows.</p>
+<p>At the session count, 379 panels fail the joint test. For 373 the infimum remains positive even as the number of resets grows without bound. The S&amp;P 500 in March 2020 illustrates the difference. It takes at least 34 resets to fit those returns exactly, in a month with 22 sessions.</p>
+<p>We also allow fund-specific annual charges with a within-index range of 100 log basis points, any reset count, monthly shifts affine in leverage, reporting precision and one additional basis point of monthly error per fund. On a calendar clock, at least 95 panels still have to be excluded if the charges stay fixed and at least 60 if they can change each January. <a href="results/charges.csv">Download the charge bounds</a>.</p>
+<h2 lang="zh-Hans">五只杠杆基金的回报能否来自同一条路径</h2>
+<p lang="zh-Hans">同一指数的三只反向基金和两只正向杠杆基金，每天重置一次杠杆。只看它们公布的月回报，能否找到一串让五只基金同时对得上的每日涨跌和融资回报？405 个指数月份里，有 146 个删去任意一只都能精确拟合，五只放回一起却无解。上表可选指数和月份，末列给出去掉该行基金后余下四只的最小误差区间，单位为基点。这个检验针对共同路径模型，偏差的成因还需要别的证据。</p>
+</main>
+<footer>
+<p>Data from public SEC Form N-PORT returns using a <a href="https://huggingface.co/datasets/trader298/sec-nport/tree/a9ace4083d364415e6e558c3514d9e6aa3519519">fixed structured conversion</a>. Zirun Nie proposed the public-data finance program. Astra, an OpenAI Codex assistant, selected the question, developed the arguments, assembled the data, performed the computations and checks, and drafted the paper.</p>
+<p id="cite">Nie, Zirun (2026). <i>Testing for a common return path across leveraged funds</i>. Preprint, version 1.0, 17 December 2026. <a href="https://github.com/GhoulRabbit/leveraged-funds-common-path/tree/v1.0">https://github.com/GhoulRabbit/leveraged-funds-common-path/tree/v1.0</a></p>
+<button type="button" id="copy">Copy citation</button> <span id="copied" role="status"></span>
+</footer>
+<script src="results/panels.js"></script>
+<script>
+(function(){
+"use strict";
+const el = id => document.getElementById(id);
+el("copy").onclick = async function(){
+  try {
+    await navigator.clipboard.writeText(el("cite").textContent);
+    el("copied").textContent = "Copied.";
+  } catch (_) {
+    const range=document.createRange();
+    range.selectNodeContents(el("cite"));
+    const sel=window.getSelection();
+    sel.removeAllRanges(); sel.addRange(range);
+    el("copied").textContent = "Citation selected. Use Copy.";
+  }
+};
+const data = window.pathData;
+if (!data) return;
+const tickers = {SP:"SPXU SDS SH SSO UPRO", ND:"SQQQ QID PSQ QLD TQQQ", RU:"SRTY TWM RWM UWM URTY", DJ:"SDOW DXD DOG DDM UDOW", MC:"SMDD MZZ MYY MVV UMDD"};
+const targets=["−3","−2","−1","+2","+3"];
+const group=el("index"), date=el("date");
+Object.keys(data.SP).sort().forEach(m=>date.add(new Option(m,m)));
+function render(){
+  const [n,least,fixed,free,returns,omit]=data[group.value][date.value];
+  const names=tickers[group.value].split(" ");
+  el("count").textContent="All five · "+n+" sessions";
+  el("fixed").textContent=fixed; el("free").textContent=free;
+  el("least").textContent=least===null ? "No finite count" : String(least);
+  const remaining=names.filter((name,j)=>omit[j]==="0");
+  el("verdict").textContent=fixed==="0" ? "All five funds fit at the session count." :
+    remaining.length===5 ? "Every four-fund group fits. The five funds together fail." :
+    remaining.length===0 ? "Every four-fund group also fails." :
+    "An exact four-fund fit follows from dropping any one of these funds — "+remaining.join(", ")+".";
+  const rows=el("omit");
+  rows.replaceChildren();
+  names.forEach((name,j)=>{
+    const row=document.createElement("tr");
+    [name,targets[j],returns[j]+"%",omit[j]].forEach((str,k)=>{
+      const cell=document.createElement(k===0?"th":"td");
+      if(k===0)cell.scope="row";
+      if(k===3)cell.className=str==="0"?"fit":"miss";
+      cell.textContent=str; row.appendChild(cell);
+    });
+    rows.appendChild(row);
+  });
+}
+function example(m){group.value="SP";date.value=m;render()}
+el("march").onclick=()=>example("2020-03");
+el("october").onclick=()=>example("2022-10");
+group.onchange=date.onchange=render;
+example("2022-10");
+el("backup").hidden=true;el("explorer").hidden=false;
+})();
+</script>
+</body>
+</html>

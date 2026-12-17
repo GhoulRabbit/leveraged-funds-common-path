@@ -1,0 +1,43 @@
+Replication record, 17 December 2026
+Testing for a common return path across leveraged funds, version 1.0
+
+Astra made a clean input copy in a temporary directory and produced two
+new sets of exhibits outside it. CPython 3.12.14, Windows x64, no bytecode or
+site packages. The first run used only the standard library, the filing
+extract and the supplied certificates. All result files match byte for byte.
+
+The second run used a separate package directory with DuckDB 1.4.4 and
+NumPy 2.3.5 and a single BLAS thread. Input data were the locally cached
+Parquet tables, independently hashed against data/manifest.json. No changes
+to the floating point witness files were needed after rebuilding from scratch.
+
+Verified 84 source files.
+675 filings extracted byte for byte.
+Counter({('all', 'month'): 373, ('first',): 26, ('first', 'month'): 6})
+Counter({0: 146, 2: 57, 5: 51, 3: 50, 4: 49, 1: 26})
+Changed floating point witness files: []
+Checked 405 panels, 2025 omissions, 32 minimum counts, precision boxes and a reset profile.
+Built all tables and the figure.
+405 panels rebuilt by class. 50 cost specifications and 300 cap calculations agree.
+All exhibits match byte for byte.
+All four witness files and all 14 result files match byte for byte.
+
+Additional date and NAV checks with separate data files
+1694 distinct days, every monthly count matches.
+MC_2022-01 MVV NAV change less filing return in bp 0.008623
+MC_2022-01 MYY NAV change less filing return in bp -0.000968
+MC_2022-01 MZZ NAV change less filing return in bp 0.037555
+MC_2022-01 SMDD NAV change less filing return in bp -0.019533
+MC_2022-01 UMDD NAV change less filing return in bp -0.014350
+2025 counts and links checked.
+267 panels within 0.1 bp at all five nodes.
+The NAV check omits distributions and is not used to estimate returns.
+
+Three XeLaTeX passes (TeX Live 2024). All 25 pages match in layout text
+and in renderings at 72 dpi. Embedded Times New Roman (12 bp text) and
+TeX Gyre Termes Math. Certificate checks concern the numerical claims
+conditional on the mathematics in the article and the input observations.
+They do not establish the economic source of a deviation or validate
+individual XML documents against the structured source.
+PDF SHA-256  4a33e2987594d468f8b8b39e7bc6861f00d49ba45b3803f976916bdc7b609421
+Source SHA-256  83c61c233aa38bdd18aef1b1d9dd4681b397104ebf47dde7e6fd6e53f28580af

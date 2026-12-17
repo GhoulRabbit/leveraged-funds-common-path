@@ -1,0 +1,422 @@
+{
+  "FUND_REPORTED_INFO_2019q4.parquet": {
+    "bytes": 1639485,
+    "sha256": "5495340be37564f2bdbbbc529e5e0b2ef26b10c6fd20397e0256f33c8868d06c",
+    "path": "FUND_REPORTED_INFO/year=2019/quarter=4/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2020q1.parquet": {
+    "bytes": 2055723,
+    "sha256": "3d58cb49f2e295a7883f64c833dd33ac114fbee9a26b06d862460e4c7ea57b1a",
+    "path": "FUND_REPORTED_INFO/year=2020/quarter=1/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2020q2.parquet": {
+    "bytes": 2214071,
+    "sha256": "8e0d233de7e2d344137bd4a173956c62c06200a791c98cc206b65edc1372ce55",
+    "path": "FUND_REPORTED_INFO/year=2020/quarter=2/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2020q3.parquet": {
+    "bytes": 2244373,
+    "sha256": "d894f7b0ea851960998156b03d33697c67fa227a19fc87a89e789f36576e4270",
+    "path": "FUND_REPORTED_INFO/year=2020/quarter=3/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2020q4.parquet": {
+    "bytes": 2246299,
+    "sha256": "9d8ec1e5f8a64aa478fc543c9ba20f75292e09d6c66eee131a7047127c44b95a",
+    "path": "FUND_REPORTED_INFO/year=2020/quarter=4/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2021q1.parquet": {
+    "bytes": 2156695,
+    "sha256": "e7230b7fbc7ea12b5d0c9856f74ed1fbb5149136532df7381f5e9b68ddbf00bc",
+    "path": "FUND_REPORTED_INFO/year=2021/quarter=1/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2021q2.parquet": {
+    "bytes": 2241546,
+    "sha256": "990a6c4f21b8c2519132144a200d8ede4d2c7238db78d22f36f7518fbc851ab6",
+    "path": "FUND_REPORTED_INFO/year=2021/quarter=2/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2021q3.parquet": {
+    "bytes": 2192518,
+    "sha256": "5cf23df51b624d8b16130c4ec0c362e100000fc4d5f2882bc2c99ec9d873a433",
+    "path": "FUND_REPORTED_INFO/year=2021/quarter=3/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2021q4.parquet": {
+    "bytes": 2224406,
+    "sha256": "94e0ba1319641bf976cf31fac3a5aa06d3b3199fcdc4aeb9cadfe755222b3549",
+    "path": "FUND_REPORTED_INFO/year=2021/quarter=4/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2022q1.parquet": {
+    "bytes": 2224954,
+    "sha256": "90a3be420547445bcc839871ed647f668b2714d943f84818c40aedfbda00637d",
+    "path": "FUND_REPORTED_INFO/year=2022/quarter=1/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2022q2.parquet": {
+    "bytes": 2282176,
+    "sha256": "b66e4f2c34c5280fdd4685403d3fcd3a1233d4a8bbea6bfa087e6e191324f365",
+    "path": "FUND_REPORTED_INFO/year=2022/quarter=2/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2022q3.parquet": {
+    "bytes": 2258172,
+    "sha256": "54242d7c98ffb21e5f92a3978925cf76e82a0cd93289b6d73e74cdd7321229ef",
+    "path": "FUND_REPORTED_INFO/year=2022/quarter=3/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2022q4.parquet": {
+    "bytes": 2229227,
+    "sha256": "757f60243483f2dd8d081607391e9fe136e95c9bd293d6deb46ef8a117ee5aec",
+    "path": "FUND_REPORTED_INFO/year=2022/quarter=4/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2023q1.parquet": {
+    "bytes": 2243644,
+    "sha256": "ec38318d10910f505a3cc0972df19b184af2cb71759c8863314a66a37c83a667",
+    "path": "FUND_REPORTED_INFO/year=2023/quarter=1/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2023q2.parquet": {
+    "bytes": 2312589,
+    "sha256": "0e4adb9703127f301c80cc085394e0a6595f25fe64662d19224591fadece7cae",
+    "path": "FUND_REPORTED_INFO/year=2023/quarter=2/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2023q3.parquet": {
+    "bytes": 2265114,
+    "sha256": "b4fe82e718dadff38f07f7fa2d88a78218fbe44190a432f372c27fec8139e7de",
+    "path": "FUND_REPORTED_INFO/year=2023/quarter=3/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2023q4.parquet": {
+    "bytes": 2267148,
+    "sha256": "302174203921ebcfcca5725b6f5793239c40fbfc2cabf6692000dbe146e24a56",
+    "path": "FUND_REPORTED_INFO/year=2023/quarter=4/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2024q1.parquet": {
+    "bytes": 2238361,
+    "sha256": "93fe4b47b7d7aec3526cd82e410fc2fe0421f74950b8bc4c97df10b2428a8da6",
+    "path": "FUND_REPORTED_INFO/year=2024/quarter=1/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2024q2.parquet": {
+    "bytes": 2311751,
+    "sha256": "000576d83384f8472788f2c4d77f0b858cfa076f65cdc4516253aa24387c17f4",
+    "path": "FUND_REPORTED_INFO/year=2024/quarter=2/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2024q3.parquet": {
+    "bytes": 2295309,
+    "sha256": "751ba4c5dfaf746acb8186e71b6d44ccd90faa6aea44adf9c59bf54b4dccbf24",
+    "path": "FUND_REPORTED_INFO/year=2024/quarter=3/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2024q4.parquet": {
+    "bytes": 2234329,
+    "sha256": "ee6c2c4a17cf6018e668d4a62d6d03ed20b5f20ab69cc72f043d13ae6a8af45f",
+    "path": "FUND_REPORTED_INFO/year=2024/quarter=4/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2025q1.parquet": {
+    "bytes": 2258326,
+    "sha256": "5cb2aefee9111ed716ed7aa9575b133029e61443fce469da53e8cf5f443a5810",
+    "path": "FUND_REPORTED_INFO/year=2025/quarter=1/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2025q2.parquet": {
+    "bytes": 2343147,
+    "sha256": "d517a928d56c260aab3bf1f35f62521b3a026d70412f6dcbda26920e6c387bec",
+    "path": "FUND_REPORTED_INFO/year=2025/quarter=2/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2025q3.parquet": {
+    "bytes": 2292495,
+    "sha256": "bfb4ca71ea35a5ada7a61a0a1efd49d8ffa8eb1e217bbe76226897667f90c4fd",
+    "path": "FUND_REPORTED_INFO/year=2025/quarter=3/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2025q4.parquet": {
+    "bytes": 2333641,
+    "sha256": "7202854417bfd80974fd65d55ab1a0fe80b6840eb1bbc018616e3648ff32a00b",
+    "path": "FUND_REPORTED_INFO/year=2025/quarter=4/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2026q1.parquet": {
+    "bytes": 2300758,
+    "sha256": "86eadeee88578e6e87e5b5697713f2a185395f824abeefba8fc15b3ea7cec670",
+    "path": "FUND_REPORTED_INFO/year=2026/quarter=1/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2026q2.parquet": {
+    "bytes": 2474271,
+    "sha256": "b2b5800dec8dde8354705c221758282b371266ce44259d3dba1515a5660a3f16",
+    "path": "FUND_REPORTED_INFO/year=2026/quarter=2/data.parquet"
+  },
+  "FUND_REPORTED_INFO_2026q3.parquet": {
+    "bytes": 2413215,
+    "sha256": "e7e569b3ea9e912f166557a8acd07cccaa1c7132f995f19810cbd540b8555be2",
+    "path": "FUND_REPORTED_INFO/year=2026/quarter=3/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2019q4.parquet": {
+    "bytes": 452731,
+    "sha256": "413aa3d784359607617a9df00a6e79430bacf665229f2a6e51736b0572a35cd6",
+    "path": "MONTHLY_TOTAL_RETURN/year=2019/quarter=4/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2020q1.parquet": {
+    "bytes": 625835,
+    "sha256": "07d12152634c5f6be123a708f4ff4c1060cb133d83d5beabce35c72e9ecb5eb3",
+    "path": "MONTHLY_TOTAL_RETURN/year=2020/quarter=1/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2020q2.parquet": {
+    "bytes": 713991,
+    "sha256": "483e6c24e4f81c83f5e0449d3bfbe3bd582ec0164c2a20dd25d1d7cbfa71ab68",
+    "path": "MONTHLY_TOTAL_RETURN/year=2020/quarter=2/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2020q3.parquet": {
+    "bytes": 683427,
+    "sha256": "58d0a6c1f9badca08d16612c088d7b59b8f5cb6c8f27e761e334919cfdf77c2b",
+    "path": "MONTHLY_TOTAL_RETURN/year=2020/quarter=3/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2020q4.parquet": {
+    "bytes": 700959,
+    "sha256": "4b46bae7fb1d3912e2714a87fc0691bbe7124cc254ae80b05603f88d49164bc2",
+    "path": "MONTHLY_TOTAL_RETURN/year=2020/quarter=4/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2021q1.parquet": {
+    "bytes": 645899,
+    "sha256": "0b3f852a567c27eb7821603a9eca91efd963d2b122a725d0c7f48065aab31a5b",
+    "path": "MONTHLY_TOTAL_RETURN/year=2021/quarter=1/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2021q2.parquet": {
+    "bytes": 679845,
+    "sha256": "ee6ada4bf92b32fc609748448e8eb69da1508ef90a508e53cb94a80b02f83338",
+    "path": "MONTHLY_TOTAL_RETURN/year=2021/quarter=2/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2021q3.parquet": {
+    "bytes": 640563,
+    "sha256": "df23cbe48a40952d911dcfa951661e7dc2041101589c533d37921c10692fb848",
+    "path": "MONTHLY_TOTAL_RETURN/year=2021/quarter=3/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2021q4.parquet": {
+    "bytes": 665042,
+    "sha256": "98a8b91418a63f4b8fb187da024ac511a8f69d3bbea1109b15ea4e257f75a5ca",
+    "path": "MONTHLY_TOTAL_RETURN/year=2021/quarter=4/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2022q1.parquet": {
+    "bytes": 651994,
+    "sha256": "4cf348efc2ca819c095ee9e13b769982b4b312d27438e86790fca64d25da5b9d",
+    "path": "MONTHLY_TOTAL_RETURN/year=2022/quarter=1/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2022q2.parquet": {
+    "bytes": 683150,
+    "sha256": "c69c35972ce420876c0b1687d411042942138f93b450d6d3ba48a7c569917aec",
+    "path": "MONTHLY_TOTAL_RETURN/year=2022/quarter=2/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2022q3.parquet": {
+    "bytes": 669400,
+    "sha256": "1e2087d32bc39ee71f9c610909a997c507714755b95782b2e4061e463e48ed7b",
+    "path": "MONTHLY_TOTAL_RETURN/year=2022/quarter=3/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2022q4.parquet": {
+    "bytes": 674634,
+    "sha256": "00599c24f1ba651ddeafc0cc8058cd4af3c599053b9f83686e8cc6dc70467fcd",
+    "path": "MONTHLY_TOTAL_RETURN/year=2022/quarter=4/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2023q1.parquet": {
+    "bytes": 656146,
+    "sha256": "d16a3132cdb28d539581965a4e2d1cc2f1bfe47623530c0ca6de97923161aaa8",
+    "path": "MONTHLY_TOTAL_RETURN/year=2023/quarter=1/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2023q2.parquet": {
+    "bytes": 679437,
+    "sha256": "6fdd43e789be3b73c7e6a6f53b1d8d2e45c4edb00d5fbcd288ad7dc40c8fd3bd",
+    "path": "MONTHLY_TOTAL_RETURN/year=2023/quarter=2/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2023q3.parquet": {
+    "bytes": 650350,
+    "sha256": "5383f9cbbbb359e404e39900fdc63283c5a760b7d84146a665f544ce6e98778e",
+    "path": "MONTHLY_TOTAL_RETURN/year=2023/quarter=3/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2023q4.parquet": {
+    "bytes": 665222,
+    "sha256": "32140ad579993738fb61937443fa6f960f51d4b969e358ad4f85b82bd9311509",
+    "path": "MONTHLY_TOTAL_RETURN/year=2023/quarter=4/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2024q1.parquet": {
+    "bytes": 634593,
+    "sha256": "3f0872d2dddd09aefafc0963a43d591467b076bc6bf747f32e7f22c9b012fbe7",
+    "path": "MONTHLY_TOTAL_RETURN/year=2024/quarter=1/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2024q2.parquet": {
+    "bytes": 656142,
+    "sha256": "c2c4ff40d3908381142105f086278d6bc12ae168b1cb362ddec435f6332c57be",
+    "path": "MONTHLY_TOTAL_RETURN/year=2024/quarter=2/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2024q3.parquet": {
+    "bytes": 647355,
+    "sha256": "54356956192a18a35e2dca5230252c73d59397e945bc9449f3b62d520f3fc0ff",
+    "path": "MONTHLY_TOTAL_RETURN/year=2024/quarter=3/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2024q4.parquet": {
+    "bytes": 625827,
+    "sha256": "5b764cc982e7ac3edb862476e2c9c6ffb8b303056c724b7e0121a563c57679ec",
+    "path": "MONTHLY_TOTAL_RETURN/year=2024/quarter=4/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2025q1.parquet": {
+    "bytes": 623099,
+    "sha256": "9a877c1c5bea6263f37fc5d2a25d0d43844989649612ff59ffea078e83089a7b",
+    "path": "MONTHLY_TOTAL_RETURN/year=2025/quarter=1/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2025q2.parquet": {
+    "bytes": 649290,
+    "sha256": "1785fb4ebf0242f65f428ad1bf5b63b3d18ff80411f8c43517e3b00d75dc100e",
+    "path": "MONTHLY_TOTAL_RETURN/year=2025/quarter=2/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2025q3.parquet": {
+    "bytes": 630019,
+    "sha256": "554b2eb485066fd93be973e213469bb2b0d1fb07ec496c313bc17059c31a57e9",
+    "path": "MONTHLY_TOTAL_RETURN/year=2025/quarter=3/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2025q4.parquet": {
+    "bytes": 638570,
+    "sha256": "4dce34900c85e6114770e25db1c4bc37b50a8f8308935ca2bd5151a0238325ec",
+    "path": "MONTHLY_TOTAL_RETURN/year=2025/quarter=4/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2026q1.parquet": {
+    "bytes": 616217,
+    "sha256": "6050364eeea292ed52c22dff5f3cad81a34e4ab7dd323e4ebfa0320503d71c95",
+    "path": "MONTHLY_TOTAL_RETURN/year=2026/quarter=1/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2026q2.parquet": {
+    "bytes": 686983,
+    "sha256": "3d554ab78395b4e472b79a38af67142dcf050fe9dd587246446fd8c2de00c765",
+    "path": "MONTHLY_TOTAL_RETURN/year=2026/quarter=2/data.parquet"
+  },
+  "MONTHLY_TOTAL_RETURN_2026q3.parquet": {
+    "bytes": 648462,
+    "sha256": "c577e9420f220ccd65fc539d356146d3ef37c951e8a3cc4db48a509fa8c77844",
+    "path": "MONTHLY_TOTAL_RETURN/year=2026/quarter=3/data.parquet"
+  },
+  "SUBMISSION_2019q4.parquet": {
+    "bytes": 42805,
+    "sha256": "ce0b6fc3863efc38724ec353753d126b62b187e1781b638af3fa8ea453283c5e",
+    "path": "SUBMISSION/year=2019/quarter=4/data.parquet"
+  },
+  "SUBMISSION_2020q1.parquet": {
+    "bytes": 55429,
+    "sha256": "b27516c79231e75389d97596936a0d33e82451be9b01e912b3f14c645922660f",
+    "path": "SUBMISSION/year=2020/quarter=1/data.parquet"
+  },
+  "SUBMISSION_2020q2.parquet": {
+    "bytes": 64935,
+    "sha256": "7791aed0843d289c43849280b2d2e998ef908fa376beb731a2eeca89b23dd0b3",
+    "path": "SUBMISSION/year=2020/quarter=2/data.parquet"
+  },
+  "SUBMISSION_2020q3.parquet": {
+    "bytes": 63251,
+    "sha256": "58955a8f3592e86c1ead6ddccf7911e8d2a0bdc24c30fdc183e2b478b84c71d1",
+    "path": "SUBMISSION/year=2020/quarter=3/data.parquet"
+  },
+  "SUBMISSION_2020q4.parquet": {
+    "bytes": 64555,
+    "sha256": "8bce0cef5cd65088b84a6a74253618f1ee5dc5811a733a7ff9d5d18e508dafda",
+    "path": "SUBMISSION/year=2020/quarter=4/data.parquet"
+  },
+  "SUBMISSION_2021q1.parquet": {
+    "bytes": 54911,
+    "sha256": "f7755aba5ce5a946df5c2dfa195d76cdc992ab4ae017ead666f89be8d61facaf",
+    "path": "SUBMISSION/year=2021/quarter=1/data.parquet"
+  },
+  "SUBMISSION_2021q2.parquet": {
+    "bytes": 57264,
+    "sha256": "8f5465e27e8a26a4262f02a1594ff42f61c124ca702ee657b15218488f51ca27",
+    "path": "SUBMISSION/year=2021/quarter=2/data.parquet"
+  },
+  "SUBMISSION_2021q3.parquet": {
+    "bytes": 55924,
+    "sha256": "beca6cce6c1386fdd5093452a5706f62cb5e3de66bf5247e078733911a9f2384",
+    "path": "SUBMISSION/year=2021/quarter=3/data.parquet"
+  },
+  "SUBMISSION_2021q4.parquet": {
+    "bytes": 56563,
+    "sha256": "077859053290f0df2ae51acfef60862c7155cada9b5f8a5f77898140567321db",
+    "path": "SUBMISSION/year=2021/quarter=4/data.parquet"
+  },
+  "SUBMISSION_2022q1.parquet": {
+    "bytes": 55325,
+    "sha256": "8a94e170c80007e30c7ff240011c778f7eceb8624835c47448584359fedabe47",
+    "path": "SUBMISSION/year=2022/quarter=1/data.parquet"
+  },
+  "SUBMISSION_2022q2.parquet": {
+    "bytes": 58439,
+    "sha256": "4e90faa6b8742e8fa8475ac33bc9413c4b0c9b21c3539adb2c52e184d3e91cba",
+    "path": "SUBMISSION/year=2022/quarter=2/data.parquet"
+  },
+  "SUBMISSION_2022q3.parquet": {
+    "bytes": 57589,
+    "sha256": "235bb16913910f74badd2af2c5b3f0945d89fefbad39f6245acedca7576d1f03",
+    "path": "SUBMISSION/year=2022/quarter=3/data.parquet"
+  },
+  "SUBMISSION_2022q4.parquet": {
+    "bytes": 56575,
+    "sha256": "8b2ca5ed359c59e03ffdf577f73c70d87b39b1c1e36428b34bf65a48e2366135",
+    "path": "SUBMISSION/year=2022/quarter=4/data.parquet"
+  },
+  "SUBMISSION_2023q1.parquet": {
+    "bytes": 57586,
+    "sha256": "254be95844d397fb64b94df66cbc6af9ef01f284df57602d5a010e23e5a27bdf",
+    "path": "SUBMISSION/year=2023/quarter=1/data.parquet"
+  },
+  "SUBMISSION_2023q2.parquet": {
+    "bytes": 62482,
+    "sha256": "ec62859bcd99f41aaa5e864be64a3994e616eeacb08b405e82c00142f1694338",
+    "path": "SUBMISSION/year=2023/quarter=2/data.parquet"
+  },
+  "SUBMISSION_2023q3.parquet": {
+    "bytes": 61926,
+    "sha256": "3eb83d381966b9c29cc7bfd02ee4c1fe518ac6bd998917833080f929b9e5354e",
+    "path": "SUBMISSION/year=2023/quarter=3/data.parquet"
+  },
+  "SUBMISSION_2023q4.parquet": {
+    "bytes": 61367,
+    "sha256": "38509e558a84abf91dcc82b3e6e5fa2a32059ab61abaaece82e515e218aec1c8",
+    "path": "SUBMISSION/year=2023/quarter=4/data.parquet"
+  },
+  "SUBMISSION_2024q1.parquet": {
+    "bytes": 62043,
+    "sha256": "824a54efef6a4c4f0df27d3b709b9701aef3ec154ecb8a076ffb5ee8433d4bc4",
+    "path": "SUBMISSION/year=2024/quarter=1/data.parquet"
+  },
+  "SUBMISSION_2024q2.parquet": {
+    "bytes": 62317,
+    "sha256": "3e9cc0b6a84e38683b6ab7a8070d506684033f74cbfd894bf0e62aa61bbb7b02",
+    "path": "SUBMISSION/year=2024/quarter=2/data.parquet"
+  },
+  "SUBMISSION_2024q3.parquet": {
+    "bytes": 61124,
+    "sha256": "11b3197acb7c9c9eea030f3c00305cc6064f563f2ab67e6dfa462051ec6f6886",
+    "path": "SUBMISSION/year=2024/quarter=3/data.parquet"
+  },
+  "SUBMISSION_2024q4.parquet": {
+    "bytes": 59566,
+    "sha256": "96d41302fa9ec34a03dfdfea662b72908a7383c0a98e1c82bece6d91ba7c19f6",
+    "path": "SUBMISSION/year=2024/quarter=4/data.parquet"
+  },
+  "SUBMISSION_2025q1.parquet": {
+    "bytes": 60230,
+    "sha256": "5733469fbd904c13d8a3df2551aee74225ac63804a40a040531c55cb2bd6864e",
+    "path": "SUBMISSION/year=2025/quarter=1/data.parquet"
+  },
+  "SUBMISSION_2025q2.parquet": {
+    "bytes": 61900,
+    "sha256": "fc3f3c1369d868202bc441413238d66e6506097d8da64ae201947f1cc440417b",
+    "path": "SUBMISSION/year=2025/quarter=2/data.parquet"
+  },
+  "SUBMISSION_2025q3.parquet": {
+    "bytes": 62012,
+    "sha256": "53c17d99f67967453027f7d7175481f50345f85c3221c2ab1dd0b99dce4e7f9c",
+    "path": "SUBMISSION/year=2025/quarter=3/data.parquet"
+  },
+  "SUBMISSION_2025q4.parquet": {
+    "bytes": 60872,
+    "sha256": "97352e804b75ce5e59bf701a46ec34a35f39a1cc4769b94a8b97f111e9219cd4",
+    "path": "SUBMISSION/year=2025/quarter=4/data.parquet"
+  },
+  "SUBMISSION_2026q1.parquet": {
+    "bytes": 63219,
+    "sha256": "aa5776b3080e2931f4e42eb1b031fb29f83c8548fe9faf5beb88b8e22e10a549",
+    "path": "SUBMISSION/year=2026/quarter=1/data.parquet"
+  },
+  "SUBMISSION_2026q2.parquet": {
+    "bytes": 69116,
+    "sha256": "667e873d6d17d44cf34299e4989334e66c7c057c33710e140a724fc39ea926c1",
+    "path": "SUBMISSION/year=2026/quarter=2/data.parquet"
+  },
+  "SUBMISSION_2026q3.parquet": {
+    "bytes": 66773,
+    "sha256": "d4691d58685359cd36ec84a8386f9b88681fdc196d70523a450db03c213451b1",
+    "path": "SUBMISSION/year=2026/quarter=3/data.parquet"
+  }
+}

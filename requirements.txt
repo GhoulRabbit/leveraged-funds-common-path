@@ -1,0 +1,3 @@
+# Optional. The certificate and exhibit checks use only CPython 3.12.
+duckdb==1.4.4
+numpy==2.3.5
