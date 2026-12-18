@@ -1,3 +1,9 @@
+Current typesetting, 26 pages
+paper.pdf SHA-256  c92e09761783e9d3f59452f227c279e4e79159f75ca79dd4e37f0cd03794a01c
+paper.tex SHA-256  bff1232eaf198978b837bdb670ab1aa07e441221c7f31491acde303c4fc27ece
+
+Original replication record for commit 484a38dc18fcb15589fe403c19aa41c1da6c29ca
+
 Replication record, 17 December 2026
 Testing for a common return path across leveraged funds, version 1.0
 

@@ -1,14 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,needspace,booktabs}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
 \renewcommand{\topfraction}{.92}
 \renewcommand{\bottomfraction}{.82}
 \renewcommand{\floatpagefraction}{.84}
@@ -18,9 +15,6 @@
 \setlength{\floatsep}{15bp}
 \setlength{\intextsep}{15bp}
 \setlength{\textfloatsep}{17bp}
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \makeatletter
 \newcommand{\tabinput}[1]{\@@input #1 }
 \makeatother
@@ -36,14 +30,20 @@
 \newcommand{\ee}{\mathrm{e}}
 \newcommand{\rep}{\href{https://github.com/GhoulRabbit/leveraged-funds-common-path/tree/v1.0}{replication archive}}
 \hypersetup{pdftitle={Testing for a common return path across leveraged funds},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\usepackage{graphicx}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Testing for a common return path\\across leveraged funds\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-17 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Testing for a common return path\\ across leveraged funds\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 17 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 Five funds reset against one index. Can their monthly returns arise from any common sequence of daily returns and funding rates? In 146 of 405 index-months, each choice of four reported returns admits an exact explanation, yet the five together admit none. We compute the least simultaneous multiplicative error over all paths. A signed alternation test certifies global optimality even when daily returns coincide or face rank restrictions. It also gives sharp bounds on a missing return and a small witness to infeasibility. With five funds, a positive minimum requires at most three distinct daily shocks. Allowing arbitrarily many resets reduces the median error from 0.621 to 0.605 basis points. To separate persistent charges from monthly deviations, we bound higher divided differences of log wealth by averages of lower ones. Even with any reset count, a free monthly adjustment affine in leverage, a fixed annual charge spread of 100 basis points and a further basis point of error per fund per month, at least 95 index-months must be set aside. The test measures departures from a joint accounting model. It requires neither the index history nor an estimate of its volatility.
 
@@ -516,7 +516,7 @@ DJ is the DJIA, ND the Nasdaq-100 and RU the Russell 2000. Errors are in basis p
 \end{table}
 
 \begin{figure}[htbp]\centering
-\input{results/figure.tex}
+\resizebox{0.998\linewidth}{!}{\input{results/figure.tex}}
 \caption{S\&P 500, March 2020. Minimum error at each reset count from 3 to 34. The right panel enlarges the final 16 counts. Dots represent integer counts. The dashed line marks the 22 trading sessions.}\label{profile}
 \end{figure}
 
